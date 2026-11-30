@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.data.annotation.Id;
+
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "persons")
@@ -27,4 +30,8 @@ public class Person {
     private String middleName;
 
     private PersonRole role;
+
+    /** Членство в организациях: источник рёбер member_of графовой проекции (lab4). */
+    @Builder.Default
+    private List<Membership> memberships = new ArrayList<>();
 }

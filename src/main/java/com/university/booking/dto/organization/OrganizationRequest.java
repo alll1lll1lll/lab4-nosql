@@ -23,4 +23,7 @@ public class OrganizationRequest {
     private String contact;
 
     private Boolean active;
+
+    /** Родительская организация (lab4), необязательно. */
+    private String parentId;
 }

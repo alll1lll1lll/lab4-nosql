@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -37,6 +38,7 @@ public class EventRecorder {
     private final BucketAllocator buckets;
     private final CassandraConnector cassandra;
     private final ObjectMapper objectMapper;
+    private final ApplicationEventPublisher publisher;
 
     private final BlockingQueue<StoredEvent> pending = new LinkedBlockingQueue<>(MAX_PENDING);
     private final BlockingQueue<Deferred> deferred = new LinkedBlockingQueue<>(MAX_PENDING);
@@ -50,12 +52,27 @@ public class EventRecorder {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
-                    submit(new Deferred(Uuids.timeBased(), draft, actor));
+                    dispatch(new Deferred(Uuids.timeBased(), draft, actor));
                 }
             });
         } else {
-            submit(new Deferred(Uuids.timeBased(), draft, actor));
+            dispatch(new Deferred(Uuids.timeBased(), draft, actor));
         }
+    }
+
+    /**
+     * Событие уходит в журнал Cassandra и, после коммита в MongoDB, — подписчикам внутри
+     * приложения (синхронизация графовой проекции помечает затронутые вершины).
+     */
+    private void dispatch(Deferred item) {
+        try {
+            publisher.publishEvent(new DomainChangeEvent(item.draft().type(), item.draft().entityId(),
+                    item.draft().payload()));
+        } catch (RuntimeException e) {
+            log.atWarn().addKeyValue("event", "domain_change_listener_failed").setCause(e)
+                    .log("domain change listener failed");
+        }
+        submit(item);
     }
 
     public StoredEvent prepare(EventType type, String entityId, String actor, String summary, String payloadJson) {

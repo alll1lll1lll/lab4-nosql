@@ -2,6 +2,7 @@ package com.university.booking.exception;
 
 import com.datastax.oss.driver.api.core.DriverException;
 import com.mongodb.MongoException;
+import com.university.booking.graph.GraphException;
 import com.university.booking.dto.common.ErrorResponse;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -96,6 +97,15 @@ public class GlobalExceptionHandler {
                 .log("cassandra request failed: {}", driver.getMessage());
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(build(HttpStatus.SERVICE_UNAVAILABLE.value(),
                 "Cassandra: " + driver.getClass().getSimpleName() + ": " + driver.getMessage()));
+    }
+
+    @ExceptionHandler(GraphException.class)
+    public ResponseEntity<ErrorResponse> handleGraph(GraphException ex) {
+        log.atWarn()
+                .addKeyValue("exception", ex.getClass().getSimpleName())
+                .log("graph request failed: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(build(HttpStatus.SERVICE_UNAVAILABLE.value(), ex.getMessage()));
     }
 
     @ExceptionHandler(ResponseStatusException.class)

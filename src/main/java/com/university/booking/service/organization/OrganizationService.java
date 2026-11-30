@@ -37,6 +37,7 @@ public class OrganizationService {
     private final MongoTemplate mongoTemplate;
     private final AnalyticsCache analyticsCache;
     private final EventRecorder events;
+    private final OrganizationStructureService structureService;
 
     public List<Organization> getAll() {
         return organizationRepository.findAllByOrderByNameAsc();
@@ -54,6 +55,10 @@ public class OrganizationService {
         if (organizationRepository.existsById(id)) {
             throw new ConflictException("Организация с идентификатором %s уже существует".formatted(id));
         }
+        String parentId = blankToNull(request.getParentId());
+        if (parentId != null) {
+            get(parentId);
+        }
 
         Organization organization = Organization.builder()
                 .id(id)
@@ -61,6 +66,7 @@ public class OrganizationService {
                 .type(request.getType())
                 .contact(request.getContact())
                 .active(request.getActive() == null || request.getActive())
+                .parentId(parentId)
                 .stats(new OrganizationStats())
                 .createdAt(LocalDateTime.now())
                 .build();
@@ -82,6 +88,14 @@ public class OrganizationService {
         if (request.getActive() != null) {
             organization.setActive(request.getActive());
         }
+        if (request.getParentId() != null) {
+            String parentId = blankToNull(request.getParentId());
+            if (parentId != null) {
+                get(parentId);
+                structureService.requireNoCycle(id, parentId);
+            }
+            organization.setParentId(parentId);
+        }
         Organization saved = organizationRepository.save(organization);
         analyticsCache.invalidateAfterCommit();
         events.record(EventDraft.of(EventType.ORGANIZATION_UPDATED, id, EventPayload.of(
@@ -93,6 +107,7 @@ public class OrganizationService {
 
     public void delete(String id) {
         Organization deleted = get(id);
+        structureService.requireNoChildren(id);
         if (bookingRepository.existsByOrganizationId(id)) {
             throw new ConflictException("У организации есть заявки: удалить её нельзя, можно только деактивировать");
         }
@@ -155,5 +170,9 @@ public class OrganizationService {
                     Update.update("stats", s), Organization.class);
         }
         analyticsCache.invalidateAfterCommit();
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }

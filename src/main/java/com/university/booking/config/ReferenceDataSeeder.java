@@ -3,6 +3,7 @@ package com.university.booking.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.university.booking.enums.OrganizationType;
 import com.university.booking.model.Category;
+import com.university.booking.model.AccessGrant;
 import com.university.booking.model.Organization;
 import com.university.booking.model.OrganizationStats;
 import com.university.booking.model.Person;
@@ -14,6 +15,7 @@ import com.university.booking.repository.RoomRepository;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -65,6 +67,8 @@ public class ReferenceDataSeeder implements ApplicationRunner {
                         .type(org.type())
                         .contact(org.contact())
                         .active(true)
+                        .parentId(org.parentId())
+                        .grants(seedGrants(org))
                         .stats(new OrganizationStats())
                         .createdAt(LocalDateTime.now())
                         .build());
@@ -83,6 +87,18 @@ public class ReferenceDataSeeder implements ApplicationRunner {
                     Person admin) {
     }
 
-    record SeedOrganization(String id, String name, OrganizationType type, String contact) {
+    record SeedOrganization(String id, String name, OrganizationType type, String contact, String parentId,
+                            List<AccessGrant> grants) {
+    }
+
+    private static List<AccessGrant> seedGrants(SeedOrganization org) {
+        List<AccessGrant> grants = new ArrayList<>();
+        if (org.grants() != null) {
+            for (AccessGrant g : org.grants()) {
+                grants.add(new AccessGrant(g.getTargetType(), g.getTargetId(), g.getLevel(), "seed",
+                        LocalDateTime.now()));
+            }
+        }
+        return grants;
     }
 }

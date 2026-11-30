@@ -1,10 +1,10 @@
-name: lab3-nosql
+name: lab4-nosql
 
 services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    container_name: lab3-redis
+    container_name: lab4-redis
     ports:
       - "6379:6379"
     volumes:
@@ -25,7 +25,7 @@ services:
   mongo:
     image: mongo:7
     restart: unless-stopped
-    container_name: lab3-mongo
+    container_name: lab4-mongo
     command: ["--replSet", "rs0", "--bind_ip_all"]
     ports:
       - "27017:27017"
@@ -42,7 +42,7 @@ services:
 
   cassandra-1: &cassandra
     image: cassandra:5.0
-    container_name: cassandra-1
+    container_name: lab4-cassandra-1
     hostname: cassandra-1
     restart: unless-stopped
     cap_add: [NET_ADMIN]
@@ -73,7 +73,7 @@ services:
       - cassandra-1-data:/var/lib/cassandra
     networks:
       cassandra-net:
-        ipv4_address: 172.30.0.11
+        ipv4_address: 172.31.0.11
     healthcheck:
       test: ["CMD-SHELL", "cqlsh 127.0.0.1 $${NATIVE_PORT} -e 'SELECT release_version FROM system.local' > /dev/null"]
       interval: 10s
@@ -83,7 +83,7 @@ services:
 
   cassandra-2:
     <<: *cassandra
-    container_name: cassandra-2
+    container_name: lab4-cassandra-2
     hostname: cassandra-2
     environment:
       <<: *cassandra-env
@@ -95,14 +95,14 @@ services:
       - cassandra-2-data:/var/lib/cassandra
     networks:
       cassandra-net:
-        ipv4_address: 172.30.0.12
+        ipv4_address: 172.31.0.12
     depends_on:
       cassandra-1:
         condition: service_healthy
 
   cassandra-3:
     <<: *cassandra
-    container_name: cassandra-3
+    container_name: lab4-cassandra-3
     hostname: cassandra-3
     environment:
       <<: *cassandra-env
@@ -114,18 +114,104 @@ services:
       - cassandra-3-data:/var/lib/cassandra
     networks:
       cassandra-net:
-        ipv4_address: 172.30.0.13
+        ipv4_address: 172.31.0.13
     depends_on:
       cassandra-2:
+        condition: service_healthy
+
+  # JanusGraph Server: графовая проекция данных (lab4). Хранилище — тот же кластер Cassandra
+  # (keyspace janusgraph, RF = 3). network_mode: host, потому что узлы Cassandra объявляют
+  # клиентам адрес 127.0.0.1:9042/9043/9044 (broadcast_rpc_address), и драйвер JanusGraph должен
+  # видеть их так же, как приложение на хосте.
+  janusgraph:
+    image: janusgraph/janusgraph:1.1.0
+    container_name: lab4-janusgraph
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      JANUS_PROPS_TEMPLATE: cql
+      JANUS_STORAGE_TIMEOUT: 180
+      JAVA_OPTIONS: -Xms512m -Xmx1g
+      janusgraph.storage.hostname: 127.0.0.1
+      janusgraph.storage.port: 9042
+      janusgraph.storage.cql.keyspace: janusgraph
+      janusgraph.storage.cql.local-datacenter: dc1
+      janusgraph.storage.cql.replication-strategy-class: NetworkTopologyStrategy
+      janusgraph.storage.cql.replication-strategy-options: dc1,3
+      janusgraph.storage.cql.read-consistency-level: LOCAL_QUORUM
+      janusgraph.storage.cql.write-consistency-level: LOCAL_QUORUM
+      janusgraph.schema.default: none
+      janusgraph.query.batch: "true"
+      janusgraph.ids.block-size: 100000
+      # mixed-индексы (полнотекст, диапазоны) — в Elasticsearch; JanusGraph в host-сети видит
+      # опубликованный порт 9200
+      janusgraph.index.search.backend: elasticsearch
+      janusgraph.index.search.hostname: 127.0.0.1
+      janusgraph.index.search.port: 9200
+      gremlinserver.evaluationTimeout: 600000
+      gremlinserver.maxContentLength: 10485760
+      gremlinserver.threadPoolWorker: 2
+      gremlinserver.port: 8183
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8183'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    depends_on:
+      cassandra-3:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+
+  # Бэкенд mixed-индексов JanusGraph (index.search). Один узел, без security, heap 256 МБ —
+  # для стенда хватает: индексируются только name/roomType/capacity (~600 документов).
+  elasticsearch:
+    image: elasticsearch:8.15.3
+    container_name: lab4-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms256m -Xmx256m
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - cassandra-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  # Публикует Gremlin Server наружу как обычный проброшенный порт 8182 (как 9042 у Cassandra).
+  # Контейнер с network_mode: host в WSL не виден из Windows по localhost, а опубликованный
+  # порт bridge-сети виден. socat пересылает 8182 -> шлюз сети (хост WSL):8183.
+  janusgraph-proxy:
+    image: alpine/socat:1.8.0.3
+    container_name: lab4-janusgraph-proxy
+    restart: unless-stopped
+    command: TCP-LISTEN:8182,fork,reuseaddr TCP:172.31.0.1:8183
+    ports:
+      - "8182:8182"
+    networks:
+      - cassandra-net
+    depends_on:
+      janusgraph:
         condition: service_healthy
 
 networks:
   cassandra-net:
     ipam:
       config:
-        - subnet: 172.30.0.0/24
+        - subnet: 172.31.0.0/24
 
 volumes:
+  elasticsearch-data:
   redis-data:
   mongo-data:
   cassandra-1-data:

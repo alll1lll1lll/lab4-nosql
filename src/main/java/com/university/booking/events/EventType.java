@@ -19,6 +19,7 @@ public enum EventType {
     CATEGORY_CREATED(EntityType.CATEGORY, "категория создана"),
     CATEGORY_DELETED(EntityType.CATEGORY, "категория удалена"),
     PERSON_CREATED(EntityType.PERSON, "пользователь зарегистрирован"),
+    PERSON_UPDATED(EntityType.PERSON, "пользователь изменён"),
     PERSON_DELETED(EntityType.PERSON, "пользователь удалён"),
     ORGANIZATION_CREATED(EntityType.ORGANIZATION, "организация создана"),
     ORGANIZATION_UPDATED(EntityType.ORGANIZATION, "организация изменена"),

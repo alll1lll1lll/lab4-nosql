@@ -11,9 +11,9 @@ run() {
 
 CPUS=$(dk info --format '{{.NCPU}}')
 cleanup() {
-    dk unpause cassandra-3 >/dev/null 2>&1 || true
-    dk update --cpus "$CPUS" cassandra-3 >/dev/null 2>&1 || true
-    dk start cassandra-3 >/dev/null 2>&1 || true
+    dk unpause lab4-cassandra-3 >/dev/null 2>&1 || true
+    dk update --cpus "$CPUS" lab4-cassandra-3 >/dev/null 2>&1 || true
+    dk start lab4-cassandra-3 >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
@@ -22,24 +22,24 @@ wait_up_nodes 3
 run A_healthy
 
 banner "B. cassandra-3 ограничен 0.3 CPU"
-dk update --cpus 0.3 cassandra-3 >/dev/null
+dk update --cpus 0.3 lab4-cassandra-3 >/dev/null
 run B_slow_replica
-dk update --cpus "$CPUS" cassandra-3 >/dev/null
+dk update --cpus "$CPUS" lab4-cassandra-3 >/dev/null
 
 banner "C. cassandra-3 заморожен (docker pause)"
-dk pause cassandra-3 >/dev/null
+dk pause lab4-cassandra-3 >/dev/null
 run C_paused_replica
-dk unpause cassandra-3 >/dev/null
+dk unpause lab4-cassandra-3 >/dev/null
 wait_up_nodes 3
 wait_driver_view 3
 
 banner "D. cassandra-3 остановлен"
-dk stop cassandra-3 >/dev/null
+dk stop lab4-cassandra-3 >/dev/null
 wait_driver_view 2
 run D_node_down
 
 banner "восстановление"
-dk start cassandra-3 >/dev/null
+dk start lab4-cassandra-3 >/dev/null
 wait_up_nodes 3
 wait_driver_view 3
 echo "результаты: $RESULTS/consistency_*.json"

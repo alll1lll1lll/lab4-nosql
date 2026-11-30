@@ -4,7 +4,9 @@ import com.university.booking.enums.BookingStatus;
 import com.university.booking.enums.PersonRole;
 import com.university.booking.model.Booking;
 import com.university.booking.model.Category;
+import com.university.booking.enums.MembershipRole;
 import com.university.booking.model.Comment;
+import com.university.booking.model.Membership;
 import com.university.booking.model.HistoryEntry;
 import com.university.booking.model.Organization;
 import com.university.booking.model.Person;
@@ -26,6 +28,8 @@ import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.university.booking.events.GraphResyncRequested;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
@@ -48,6 +52,7 @@ public class DemoDataService {
     private final CategoryRepository categoryRepository;
     private final OrganizationRepository organizationRepository;
     private final OrganizationService organizationService;
+    private final ApplicationEventPublisher publisher;
 
     public Map<String, Object> generate(int count) {
         Random random = new Random();
@@ -70,6 +75,7 @@ public class DemoDataService {
         }
 
         organizationService.recalculateStats();
+        publisher.publishEvent(new GraphResyncRequested("demo-data"));
         log.atInfo().addKeyValue("count", count).log("demo bookings generated");
         return Map.of("inserted", count, "demoPersons", personIds.size(),
                 "examplePersonId", personIds.get(0));
@@ -88,6 +94,7 @@ public class DemoDataService {
                         .firstName("Пользователь")
                         .middleName(String.valueOf(i))
                         .role(i % 10 == 0 ? PersonRole.TEACHER : PersonRole.STUDENT)
+                        .memberships(demoMemberships(i))
                         .build());
             }
         }
@@ -100,12 +107,16 @@ public class DemoDataService {
     private Booking randomBooking(Random random, List<String> personIds, List<Room> rooms, List<String> categories,
                                   List<String> organizations, Set<String> approvedSlots) {
         String personId = personIds.get(random.nextInt(personIds.size()));
+        List<String> own = demoMemberships(Integer.parseInt(personId) - FIRST_DEMO_ID).stream()
+                .map(Membership::getOrganizationId)
+                .filter(organizations::contains)
+                .toList();
         Room room = rooms.get(random.nextInt(rooms.size()));
 
         LocalDate date = LocalDate.now().minusDays(1 + random.nextInt(365));
         int hour = 8 + random.nextInt(12);
         LocalDateTime createdAt = date.atStartOfDay().minusDays(1 + random.nextInt(30)).plusMinutes(random.nextInt(1440));
-        String organizationId = random.nextInt(10) < 3 ? null : organizations.get(random.nextInt(organizations.size()));
+        String organizationId = own.isEmpty() || random.nextInt(10) < 3 ? null : own.get(random.nextInt(own.size()));
 
         BookingStatus status = BookingStatus.values()[random.nextInt(BookingStatus.values().length)];
         if (status == BookingStatus.APPROVED && !approvedSlots.add(room.getId() + "|" + date + "|" + hour)) {
@@ -151,5 +162,25 @@ public class DemoDataService {
                 .comments(comments)
                 .history(history)
                 .build();
+    }
+
+    /**
+     * Членство демо-пользователя (lab4) детерминировано по номеру, чтобы повторный вызов давал те же
+     * организации: 40 % pikt, 25 % fitip, 15 % student-council, 10 % robotics-club, 5 % t-bank,
+     * 5 % без организации; каждый седьмой состоит ещё и в студсовете.
+     */
+    static List<Membership> demoMemberships(int i) {
+        int bucket = Math.floorMod(i * 37, 100);
+        String org = bucket < 40 ? "pikt" : bucket < 65 ? "fitip" : bucket < 80 ? "student-council"
+                : bucket < 90 ? "robotics-club" : bucket < 95 ? "t-bank" : null;
+        List<Membership> result = new ArrayList<>();
+        LocalDate since = LocalDate.of(2023, 9, 1).plusDays(Math.floorMod(i * 13, 700));
+        if (org != null) {
+            result.add(new Membership(org, i % 25 == 0 ? MembershipRole.LEAD : MembershipRole.MEMBER, since));
+        }
+        if (i % 7 == 0 && !"student-council".equals(org) && org != null && !"t-bank".equals(org)) {
+            result.add(new Membership("student-council", MembershipRole.MEMBER, since.plusMonths(3)));
+        }
+        return result;
     }
 }

@@ -43,6 +43,17 @@ app:
     request-timeout: 5s
     bucket-size: 100000
     reconnect-interval: 10s
+  graph:
+    host: localhost
+    port: 8182
+    traversal-source: g
+    reconnect-interval: 10s
+    request-timeout: 120s
+    write-batch-size: 2000
+    # инкрементальная сверка затронутых вершин после изменений в MongoDB
+    sync-interval: 3s
+    # полная сверка графа с MongoDB по расписанию (0 — выключена)
+    full-reconcile-interval: 10m
 
 logging:
   level:

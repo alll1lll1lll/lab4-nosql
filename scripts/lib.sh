@@ -15,7 +15,7 @@ dk() {
     fi
 }
 
-nodetool() { dk exec cassandra-1 nodetool "$@"; }
+nodetool() { dk exec lab4-cassandra-1 nodetool "$@"; }
 
 api() {
     curl -sS -X "$1" -H "Person-Id: $ADMIN" -H "Content-Type: application/json" ${3:+-d "$3"} "$BASE$2"
@@ -29,11 +29,11 @@ http_code() {
 banner() { printf '\n========== %s ==========\n' "$*"; }
 
 up_nodes() {
-    dk exec "${1:-cassandra-1}" nodetool status 2>/dev/null | grep -c '^UN' || true
+    dk exec "${1:-lab4-cassandra-1}" nodetool status 2>/dev/null | grep -c '^UN' || true
 }
 
 wait_up_nodes() {
-    local want=$1 node=${2:-cassandra-1}
+    local want=$1 node=${2:-lab4-cassandra-1}
     for _ in $(seq 90); do
         [ "$(up_nodes "$node")" -ge "$want" ] && return 0
         sleep 2

@@ -926,34 +926,88 @@
   ],
   "organizations": [
     {
+      "id": "itmo",
+      "name": "Университет ИТМО",
+      "type": "UNIVERSITY",
+      "contact": "od@itmo.ru",
+      "parentId": null,
+      "grants": [
+        {
+          "targetType": "BUILDING",
+          "targetId": "GR",
+          "level": "BOOK"
+        }
+      ]
+    },
+    {
       "id": "pikt",
       "name": "Факультет ПИиКТ",
       "type": "DEPARTMENT",
-      "contact": "pikt@itmo.ru"
+      "contact": "pikt@itmo.ru",
+      "parentId": "itmo",
+      "grants": [
+        {
+          "targetType": "BUILDING",
+          "targetId": "K49",
+          "level": "BOOK"
+        }
+      ]
     },
     {
       "id": "fitip",
       "name": "Факультет ИТиП",
       "type": "DEPARTMENT",
-      "contact": "fitip@itmo.ru"
+      "contact": "fitip@itmo.ru",
+      "parentId": "itmo",
+      "grants": [
+        {
+          "targetType": "BUILDING",
+          "targetId": "L9",
+          "level": "BOOK"
+        }
+      ]
     },
     {
       "id": "student-council",
       "name": "Студенческий совет ИТМО",
       "type": "STUDENT_CLUB",
-      "contact": "@itmo_ss"
+      "contact": "@itmo_ss",
+      "parentId": "itmo",
+      "grants": [
+        {
+          "targetType": "ROOM",
+          "targetId": "K49-1312",
+          "level": "MANAGE"
+        }
+      ]
     },
     {
       "id": "robotics-club",
       "name": "Клуб робототехники",
       "type": "STUDENT_CLUB",
-      "contact": "@itmo_robotics"
+      "contact": "@itmo_robotics",
+      "parentId": "student-council",
+      "grants": [
+        {
+          "targetType": "BUILDING",
+          "targetId": "G12",
+          "level": "BOOK"
+        }
+      ]
     },
     {
       "id": "t-bank",
       "name": "Т-Банк",
       "type": "PARTNER",
-      "contact": "edu@tbank.ru"
+      "contact": "edu@tbank.ru",
+      "parentId": null,
+      "grants": [
+        {
+          "targetType": "ROOM",
+          "targetId": "B14-358-1",
+          "level": "BOOK"
+        }
+      ]
     }
   ],
   "admin": {
@@ -961,6 +1015,13 @@
     "lastName": "Администратор",
     "firstName": "Главный",
     "middleName": "Системный",
-    "role": "ADMIN"
+    "role": "ADMIN",
+    "memberships": [
+      {
+        "organizationId": "itmo",
+        "role": "LEAD",
+        "since": "2020-09-01"
+      }
+    ]
   }
 }

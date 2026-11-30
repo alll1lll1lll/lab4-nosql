@@ -21,7 +21,7 @@ echo "--- toppartitions, без бакета:"; sed -n '1,12p' "$OUT"_top_unbuck
 echo "--- toppartitions, с бакетом:";  sed -n '1,12p' "$OUT"_top_bucketed.txt
 
 banner "flush memtable -> sstable, чтобы появились гистограммы размеров партиций"
-for n in cassandra-1 cassandra-2 cassandra-3; do dk exec $n nodetool flush $KS; dk exec $n nodetool flush $LAB; done
+for n in lab4-cassandra-1 lab4-cassandra-2 lab4-cassandra-3; do dk exec $n nodetool flush $KS; dk exec $n nodetool flush $LAB; done
 
 banner "размеры партиций (nodetool tablehistograms, cassandra-1)"
 {
@@ -35,14 +35,14 @@ nodetool tablestats $KS.events_by_type $KS.events_by_type_unbucketed \
     | tee "$OUT"_tablestats.txt
 
 banner "RF=1: на каком узле лежат данные (write count / partitions по узлам)"
-for n in cassandra-1 cassandra-2 cassandra-3; do
+for n in lab4-cassandra-1 lab4-cassandra-2 lab4-cassandra-3; do
     echo "--- $n"
     dk exec $n nodetool tablestats $LAB.events_by_type $LAB.events_by_type_unbucketed \
         | grep -E "Table:|Local write count|Number of partitions|Space used \(live\)|Compacted partition maximum bytes"
 done | tee "$OUT"_rf1_nodes.txt
 
 banner "предупреждения Cassandra о крупных партициях (guardrail partition_size_warn_threshold = 10MiB)"
-for n in cassandra-1 cassandra-2 cassandra-3; do
+for n in lab4-cassandra-1 lab4-cassandra-2 lab4-cassandra-3; do
     dk logs --since 30m $n 2>&1 | grep -iE "large partition|partition_size|Guardrail" | tail -3 | sed "s/^/[$n] /"
 done | tee "$OUT"_warnings.txt
 
