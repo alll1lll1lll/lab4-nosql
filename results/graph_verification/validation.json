@@ -1,0 +1,45 @@
+{
+  "junit": [
+    {
+      "project": "build\\test-results\\test",
+      "suite": "com.university.booking.events.BucketBoundaryTest",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "project": "build\\test-results\\test",
+      "suite": "com.university.booking.experiments.LatencySeriesTest",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "project": "build\\test-results\\test",
+      "suite": "com.university.booking.graph.GraphSchemaIntegrationTest",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "project": "..\\lab4-nosql-tg\\build\\test-results\\test",
+      "suite": "com.university.booking.client.BackendEventsIT",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "graphApi": "passed",
+  "crudCassandraSmoke": "passed",
+  "deepExperiment": "previous saved run; not rerun",
+  "telegramLive": "not run (optional)",
+  "inheritedAccess": {
+    "person": "200000",
+    "roomsAllowed": 59,
+    "pathsViaParent": 12
+  }
+}

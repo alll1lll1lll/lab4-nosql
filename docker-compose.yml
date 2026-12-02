@@ -132,10 +132,12 @@ services:
       JANUS_PROPS_TEMPLATE: cql
       JANUS_STORAGE_TIMEOUT: 180
       JAVA_OPTIONS: -Xms512m -Xmx1g
+      janusgraph.graph.replace-instance-if-exists: "true"
       janusgraph.storage.hostname: 127.0.0.1
       janusgraph.storage.port: 9042
       janusgraph.storage.cql.keyspace: janusgraph
       janusgraph.storage.cql.local-datacenter: dc1
+      janusgraph.storage.cql.init-wait-time: 2000
       janusgraph.storage.cql.replication-strategy-class: NetworkTopologyStrategy
       janusgraph.storage.cql.replication-strategy-options: dc1,3
       janusgraph.storage.cql.read-consistency-level: LOCAL_QUORUM

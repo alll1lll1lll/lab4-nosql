@@ -1,0 +1,148 @@
+{
+  "edges": "access",
+  "edgeLabels": [
+    "member_of",
+    "part_of",
+    "can_access",
+    "contains"
+  ],
+  "vertices": 627,
+  "components": 30,
+  "singletons": 28,
+  "sizeHistogram": {
+    "1": 28,
+    "100": 1,
+    "1000": 1
+  },
+  "top": [
+    {
+      "id": "organization:fitip",
+      "size": 570,
+      "byLabel": {
+        "building": 4,
+        "organization": 5,
+        "person": 451,
+        "room": 110
+      },
+      "sample": [
+        "organization:fitip",
+        "organization:itmo",
+        "organization:pikt",
+        "organization:robotics-club",
+        "organization:student-council",
+        "building:G12",
+        "building:GR",
+        "building:K49",
+        "building:L9",
+        "room:G12-106",
+        "room:G12-109а",
+        "room:G12-109б"
+      ]
+    },
+    {
+      "id": "organization:t-bank",
+      "size": 29,
+      "byLabel": {
+        "building": 1,
+        "organization": 1,
+        "person": 25,
+        "room": 2
+      },
+      "sample": [
+        "organization:t-bank",
+        "building:B14",
+        "room:B14-358-1",
+        "room:B14-358-2",
+        "person:200016",
+        "person:200043",
+        "person:200062",
+        "person:200070",
+        "person:200089",
+        "person:200116",
+        "person:200143",
+        "person:200162"
+      ]
+    },
+    {
+      "id": "organization:lab3-org-1796115040",
+      "size": 1,
+      "byLabel": {
+        "organization": 1
+      },
+      "sample": [
+        "organization:lab3-org-1796115040"
+      ]
+    },
+    {
+      "id": "person:200008",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200008"
+      ]
+    },
+    {
+      "id": "person:200027",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200027"
+      ]
+    },
+    {
+      "id": "person:200035",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200035"
+      ]
+    },
+    {
+      "id": "person:200054",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200054"
+      ]
+    },
+    {
+      "id": "person:200081",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200081"
+      ]
+    },
+    {
+      "id": "person:200108",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200108"
+      ]
+    },
+    {
+      "id": "person:200127",
+      "size": 1,
+      "byLabel": {
+        "person": 1
+      },
+      "sample": [
+        "person:200127"
+      ]
+    }
+  ],
+  "elapsedMs": 25256
+}

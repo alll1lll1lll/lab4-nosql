@@ -1,0 +1,65 @@
+{
+  "kind": "text",
+  "totalMs": 36.287,
+  "steps": [
+    {
+      "name": "JanusGraphStep([],[name.textContains(Энтерпрайз)])",
+      "ms": 36.287,
+      "elements": 1,
+      "traversers": 1,
+      "annotations": {
+        "percentDur": "100.0"
+      },
+      "nested": [
+        {
+          "name": "constructGraphCentricQuery",
+          "ms": 0.426,
+          "elements": null,
+          "traversers": null,
+          "annotations": {},
+          "nested": []
+        },
+        {
+          "name": "GraphCentricQuery",
+          "ms": 34.963,
+          "elements": null,
+          "traversers": null,
+          "annotations": {
+            "condition": "(name textContains Энтерпрайз)",
+            "orders": "[]",
+            "isFitted": "true",
+            "isOrdered": "true",
+            "query": "[(name textContains Энтерпрайз)]:byText",
+            "index": "byText",
+            "index_impl": "search"
+          },
+          "nested": [
+            {
+              "name": "backend-query",
+              "ms": 34.669,
+              "elements": 1,
+              "traversers": null,
+              "annotations": {
+                "query": "byText:[(name textContains Энтерпрайз)]:byText"
+              },
+              "nested": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "step": "GraphCentricQuery",
+      "ms": 34.963,
+      "condition": "(name textContains Энтерпрайз)",
+      "orders": "[]",
+      "isFitted": "true",
+      "isOrdered": "true",
+      "query": "[(name textContains Энтерпрайз)]:byText",
+      "index": "byText",
+      "index_impl": "search"
+    }
+  ]
+}

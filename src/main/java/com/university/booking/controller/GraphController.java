@@ -91,7 +91,7 @@ public class GraphController {
         return ResponseEntity.ok(analytics.compare(uid, name, eid, role, fromDate));
     }
 
-    /** profile() одного обхода из фиксированного набора: uid, name, role, eid, depth1, depth2, bookedByDate, deep. */
+    /** profile() одного обхода: uid, name, text, capacity, floor, role, eid, depth1, depth2, bookedByDate, deep. */
     @AdminOnly
     @GetMapping("/profile/{kind}")
     public ResponseEntity<Map<String, Object>> profileOne(
@@ -104,7 +104,7 @@ public class GraphController {
                 "startNo", startNo)));
     }
 
-    /** Поиск по mixed-индексу: /api/graph/search?text=лекц&label=room&minCapacity=50 */
+    /** Поиск по mixed-индексу (слово целиком): /api/graph/search?text=аудитория&label=room&minCapacity=50 */
     @GetMapping("/search")
     public ResponseEntity<Map<String, Object>> search(
             @RequestParam(name = "text", required = false) String text,

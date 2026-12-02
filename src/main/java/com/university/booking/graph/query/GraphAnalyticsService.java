@@ -88,7 +88,7 @@ public class GraphAnalyticsService {
     /** Поиск по mixed-индексу byText: полнотекст по name, точное roomType, диапазон capacity. */
     static final String SEARCH = """
             def t = g.V()
-            if (label) { t = t.hasLabel(label) }
+            if (vertexLabel) { t = t.hasLabel(vertexLabel) }
             if (text) { t = t.has('name', textContains(text)) }
             if (roomType) { t = t.has('roomType', roomType) }
             if (minCapacity != null) { t = t.has('capacity', gte(minCapacity)) }
@@ -261,7 +261,7 @@ public class GraphAnalyticsService {
         }
         Map<String, Object> b = new HashMap<>();
         b.put("text", text == null || text.isBlank() ? null : text.trim());
-        b.put("label", label);
+        b.put("vertexLabel", label);
         b.put("roomType", roomType);
         b.put("minCapacity", minCapacity);
         b.put("limit", Math.max(1, Math.min(limit, 500)));
@@ -271,7 +271,7 @@ public class GraphAnalyticsService {
             items.add(r.getObject());
         }
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("index", "byText (mixed, Lucene)");
+        result.put("index", "byText (mixed, Elasticsearch)");
         result.put("count", items.size());
         result.put("elapsedMs", (System.nanoTime() - t0) / 1_000_000);
         result.put("items", items);

@@ -1,0 +1,49 @@
+{
+  "index": "byText (mixed, Elasticsearch)",
+  "count": 6,
+  "elapsedMs": 132,
+  "items": [
+    {
+      "uid": "room:K49-1404",
+      "label": "room",
+      "name": "Аудитория 1404",
+      "capacity": 168,
+      "roomType": "CLASSROOM"
+    },
+    {
+      "uid": "room:K49-1405",
+      "label": "room",
+      "name": "Аудитория 1405",
+      "capacity": 144,
+      "roomType": "CLASSROOM"
+    },
+    {
+      "uid": "room:K49-1419",
+      "label": "room",
+      "name": "Аудитория 1419",
+      "capacity": 145,
+      "roomType": "CLASSROOM"
+    },
+    {
+      "uid": "room:K49-1229",
+      "label": "room",
+      "name": "Аудитория 1229",
+      "capacity": 126,
+      "roomType": "CLASSROOM"
+    },
+    {
+      "uid": "room:K49-2304",
+      "label": "room",
+      "name": "Аудитория 2304",
+      "capacity": 108,
+      "roomType": "CLASSROOM"
+    },
+    {
+      "uid": "room:K49-2337",
+      "label": "room",
+      "name": "Аудитория 2337",
+      "capacity": 100,
+      "roomType": "CLASSROOM"
+    }
+  ]
+}

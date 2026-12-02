@@ -1,0 +1,41 @@
+{
+  "start": {
+    "uid": "person:100000",
+    "label": "person",
+    "name": "Администратор Главный"
+  },
+  "depth": 1,
+  "direction": "both",
+  "edgeLabels": [
+    "member_of",
+    "part_of",
+    "can_access",
+    "contains",
+    "booked"
+  ],
+  "levels": [
+    {
+      "depth": 1,
+      "edgesTraversed": 1,
+      "newVertices": 1,
+      "byLabel": {
+        "organization": 1
+      },
+      "items": [
+        {
+          "uid": "organization:itmo",
+          "label": "organization",
+          "name": "Университет ИТМО",
+          "depth": 1,
+          "viaEdge": "member_of",
+          "viaEid": "member_of:100000:itmo",
+          "from": "person:100000"
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "totalVertices": 1,
+  "totalEdges": 1,
+  "elapsedMs": 364
+}

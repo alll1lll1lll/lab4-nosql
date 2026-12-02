@@ -1,0 +1,5 @@
+{
+  "checkedAt": "2026-12-01T09:21:35.813255+00:00",
+  "base": "http://localhost:18080",
+  "checks": "reconcile, schema, mixed search vs source, profile, neighbors, access, GraphComputer"
+}

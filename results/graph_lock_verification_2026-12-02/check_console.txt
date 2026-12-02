@@ -1,0 +1,16 @@
+OK reconcile
+OK reconcile_check
+OK schema
+OK source_rooms
+OK search_capacity
+OK search_type
+OK search_text
+OK search_combined
+OK profile_compare
+OK profile_text
+OK profile_capacity
+OK neighbors_1
+OK neighbors_2
+OK access
+OK components
+Все проверки графа пройдены

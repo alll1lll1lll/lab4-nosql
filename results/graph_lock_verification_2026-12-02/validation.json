@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-02T06:29:40.115837+00:00",
+  "base": "http://localhost:18081",
+  "byUid": {
+    "name": "byUid",
+    "type": "composite",
+    "unique": true,
+    "consistency": "LOCK",
+    "element": "vertex",
+    "keys": [
+      "uid"
+    ],
+    "status": [
+      "ENABLED"
+    ]
+  },
+  "junit": [
+    {
+      "suite": "com.university.booking.events.BucketBoundaryTest",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "com.university.booking.experiments.LatencySeriesTest",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "com.university.booking.graph.GraphSchemaIntegrationTest",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "com.university.booking.client.BackendEventsIT",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "graphApi": "passed",
+  "crudCassandraSmoke": "passed",
+  "uidConflict": "overlapping Cassandra transactions: second commit rejected with PermanentLockingException; one vertex remains",
+  "migration": "existing byUid changed to LOCK on application startup",
+  "deepExperiment": "not rerun; previous 100000-node results retained",
+  "telegramLive": "not run (optional)"
+}

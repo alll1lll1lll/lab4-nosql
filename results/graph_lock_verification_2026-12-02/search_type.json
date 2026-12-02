@@ -1,0 +1,168 @@
+{
+  "index": "byText (mixed, Elasticsearch)",
+  "count": 23,
+  "elapsedMs": 116,
+  "items": [
+    {
+      "uid": "room:K49-1314",
+      "label": "room",
+      "name": "Переговорка 1314",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1311",
+      "label": "room",
+      "name": "Переговорка 1311",
+      "capacity": 10,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1218",
+      "label": "room",
+      "name": "Светлячок 1218",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1215",
+      "label": "room",
+      "name": "Тардис 1215",
+      "capacity": 8,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-327-2",
+      "label": "room",
+      "name": "Переговорная 327/2",
+      "capacity": 1,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1200",
+      "label": "room",
+      "name": "Форум (Амфитеатр) 1200",
+      "capacity": 30,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1217",
+      "label": "room",
+      "name": "Золотое сердце 1217",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1216",
+      "label": "room",
+      "name": "Энтерпрайз 1216",
+      "capacity": 10,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-327-1",
+      "label": "room",
+      "name": "Переговорная 327/1",
+      "capacity": 1,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-2",
+      "label": "room",
+      "name": "Переговорная 2 1303/2",
+      "capacity": 4,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-4",
+      "label": "room",
+      "name": "Переговорная 4 1303/4",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-7",
+      "label": "room",
+      "name": "Переговорная 7 1303/7",
+      "capacity": 8,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1212",
+      "label": "room",
+      "name": "Антре 1212",
+      "capacity": 4,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1214",
+      "label": "room",
+      "name": "Тысячелетний сокол 1214",
+      "capacity": 10,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:K49-1312",
+      "label": "room",
+      "name": "Конференц-зал 1312",
+      "capacity": 40,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-330-2",
+      "label": "room",
+      "name": "Переговорная 330/2",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-5",
+      "label": "room",
+      "name": "Переговорная 5 1303/5",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-334-1",
+      "label": "room",
+      "name": "Переговорная 334/1",
+      "capacity": 5,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-3",
+      "label": "room",
+      "name": "Переговорная 3 1303/3",
+      "capacity": 4,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-6",
+      "label": "room",
+      "name": "Переговорная 6 1303/6",
+      "capacity": 6,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:L9-1",
+      "label": "room",
+      "name": "Переговорная 1 1303/1",
+      "capacity": 4,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-330-1",
+      "label": "room",
+      "name": "Переговорная 330/1",
+      "capacity": 5,
+      "roomType": "COWORKING"
+    },
+    {
+      "uid": "room:GR-327-3",
+      "label": "room",
+      "name": "Переговорная 327/3",
+      "capacity": 1,
+      "roomType": "COWORKING"
+    }
+  ]
+}

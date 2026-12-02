@@ -1,0 +1,849 @@
+{
+  "uid (byUid)": {
+    "kind": "uid",
+    "totalMs": 5.212,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[uid.eq(room:K49-1216)])",
+        "ms": 5.212,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.372,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 3.639,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(uid = room:K49-1216)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+              "index": "byUid"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 3.36,
+                "elements": 1,
+                "traversers": null,
+                "annotations": {
+                  "query": "byUid:multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 3.639,
+        "condition": "(uid = room:K49-1216)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+        "index": "byUid"
+      }
+    ]
+  },
+  "name = (TEXT не поддерживает равенство: полный скан)": {
+    "kind": "name",
+    "totalMs": 53.737,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[name.eq(Энтерпрайз 1216)])",
+        "ms": 53.737,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.335,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.015,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 52.793,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(name = Энтерпрайз 1216)",
+              "orders": "[]",
+              "isFitted": "false",
+              "isOrdered": "true",
+              "query": "[]"
+            },
+            "nested": [
+              {
+                "name": "scan",
+                "ms": 51.854,
+                "elements": null,
+                "traversers": null,
+                "annotations": {
+                  "query": "[]",
+                  "fullscan": "true",
+                  "condition": "VERTEX"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 52.793,
+        "condition": "(name = Энтерпрайз 1216)",
+        "orders": "[]",
+        "isFitted": "false",
+        "isOrdered": "true",
+        "query": "[]"
+      },
+      {
+        "step": "scan",
+        "ms": 51.854,
+        "query": "[]",
+        "fullscan": "true",
+        "condition": "VERTEX"
+      }
+    ]
+  },
+  "name textContains (mixed byText)": {
+    "kind": "text",
+    "totalMs": 13.14,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[name.textContains(Энтерпрайз)])",
+        "ms": 13.14,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.285,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 12.462,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(name textContains Энтерпрайз)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "[(name textContains Энтерпрайз)]:byText",
+              "index": "byText",
+              "index_impl": "search"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 12.348,
+                "elements": 1,
+                "traversers": null,
+                "annotations": {
+                  "query": "byText:[(name textContains Энтерпрайз)]:byText"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 12.462,
+        "condition": "(name textContains Энтерпрайз)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "[(name textContains Энтерпрайз)]:byText",
+        "index": "byText",
+        "index_impl": "search"
+      }
+    ]
+  },
+  "role (personsByRole)": {
+    "kind": "role",
+    "totalMs": 4.286,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[~label.eq(person), role.eq(TEACHER)])",
+        "ms": 4.086,
+        "elements": 50,
+        "traversers": 50,
+        "annotations": {
+          "percentDur": "95.3381692105963"
+        },
+        "nested": [
+          {
+            "name": "GraphCentricQuery",
+            "ms": 3.939,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(~label = person AND role = TEACHER)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "multiKSQ[1]{KeySliceQuery(0x4A89A0544541434845D2)[0x00,0xFF)}",
+              "index": "personsByRole"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 3.887,
+                "elements": 50,
+                "traversers": null,
+                "annotations": {
+                  "query": "personsByRole:multiKSQ[1]{KeySliceQuery(0x4A89A0544541434845D2)[0x00,0xFF)}"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "CountGlobalStep",
+        "ms": 0.199,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "4.661830789403689"
+        },
+        "nested": []
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 3.939,
+        "condition": "(~label = person AND role = TEACHER)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "multiKSQ[1]{KeySliceQuery(0x4A89A0544541434845D2)[0x00,0xFF)}",
+        "index": "personsByRole"
+      }
+    ]
+  },
+  "eid (edgesByEid)": {
+    "kind": "eid",
+    "totalMs": 8.691,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[eid.eq(contains:K49:K49-1216)])",
+        "ms": 8.691,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.291,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 7.581,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(eid = contains:K49:K49-1216)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "multiKSQ[1]{KeySliceQuery(0x4C89A0636F6E7461696E733A4B34393A4B34392D313231B6)[0x00,0xFF)}",
+              "index": "edgesByEid"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 7.438,
+                "elements": 1,
+                "traversers": null,
+                "annotations": {
+                  "query": "edgesByEid:multiKSQ[1]{KeySliceQuery(0x4C89A0636F6E7461696E733A4B34393A4B34392D313231B6)[0x00,0xFF)}"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 7.581,
+        "condition": "(eid = contains:K49:K49-1216)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "multiKSQ[1]{KeySliceQuery(0x4C89A0636F6E7461696E733A4B34393A4B34392D313231B6)[0x00,0xFF)}",
+        "index": "edgesByEid"
+      }
+    ]
+  },
+  "room capacity >= 100 (mixed byText)": {
+    "kind": "capacity",
+    "totalMs": 21.455,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[~label.eq(room), capacity.gte(100)])",
+        "ms": 21.455,
+        "elements": 6,
+        "traversers": 6,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.416,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 20.414,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(~label = room AND capacity >= 100)",
+              "orders": "[]",
+              "isFitted": "false",
+              "isOrdered": "true",
+              "query": "[(capacity >= 100)]:byText",
+              "index": "byText",
+              "index_impl": "search"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 20.369,
+                "elements": 6,
+                "traversers": null,
+                "annotations": {
+                  "query": "byText:[(capacity >= 100)]:byText"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 20.414,
+        "condition": "(~label = room AND capacity >= 100)",
+        "orders": "[]",
+        "isFitted": "false",
+        "isOrdered": "true",
+        "query": "[(capacity >= 100)]:byText",
+        "index": "byText",
+        "index_impl": "search"
+      }
+    ]
+  },
+  "room floor >= 3 (без индекса: скан)": {
+    "kind": "floor",
+    "totalMs": 51.03,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[~label.eq(room), floor.gte(3)])",
+        "ms": 51.03,
+        "elements": 74,
+        "traversers": 74,
+        "annotations": {
+          "percentDur": "100.0"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.087,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.005,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 50.749,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(~label = room AND floor >= 3)",
+              "orders": "[]",
+              "isFitted": "false",
+              "isOrdered": "true",
+              "query": "[]"
+            },
+            "nested": [
+              {
+                "name": "scan",
+                "ms": 50.409,
+                "elements": null,
+                "traversers": null,
+                "annotations": {
+                  "query": "[]",
+                  "fullscan": "true",
+                  "condition": "VERTEX"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 50.749,
+        "condition": "(~label = room AND floor >= 3)",
+        "orders": "[]",
+        "isFitted": "false",
+        "isOrdered": "true",
+        "query": "[]"
+      },
+      {
+        "step": "scan",
+        "ms": 50.409,
+        "query": "[]",
+        "fullscan": "true",
+        "condition": "VERTEX"
+      }
+    ]
+  },
+  "depth1": {
+    "kind": "depth1",
+    "totalMs": 2.568,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[uid.eq(room:K49-1216)])",
+        "ms": 1.263,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "49.195625135035705"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.279,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 0.416,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(uid = room:K49-1216)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+              "index": "byUid"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 0.102,
+                "elements": 1,
+                "traversers": null,
+                "annotations": {
+                  "query": "byUid:multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JanusGraphMultiQueryStep",
+        "ms": 0.206,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "8.020741484721258"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphNoOpBarrierVertexOnlyStep(2500)",
+        "ms": 0.072,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "2.8198764776069436"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 0.654,
+        "elements": 189,
+        "traversers": 189,
+        "annotations": {
+          "condition": "(EDGE AND visibility:normal)",
+          "orders": "[]",
+          "isFitted": "true",
+          "isOrdered": "true",
+          "query": "SliceQuery[0x60,0x80)",
+          "multi": "true",
+          "vertices": "1",
+          "percentDur": "25.47508238394715"
+        },
+        "nested": [
+          {
+            "name": "optimization",
+            "ms": 0.005,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "backend-query",
+            "ms": 0.038,
+            "elements": 189,
+            "traversers": null,
+            "annotations": {
+              "query": "SliceQuery[0x60,0x80)"
+            },
+            "nested": []
+          }
+        ]
+      },
+      {
+        "name": "DedupGlobalStep(null,null)",
+        "ms": 0.279,
+        "elements": 155,
+        "traversers": 155,
+        "annotations": {
+          "percentDur": "10.881649352899156"
+        },
+        "nested": []
+      },
+      {
+        "name": "CountGlobalStep",
+        "ms": 0.092,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "3.607025165789786"
+        },
+        "nested": []
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 0.416,
+        "condition": "(uid = room:K49-1216)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+        "index": "byUid"
+      },
+      {
+        "step": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 0.654,
+        "condition": "(EDGE AND visibility:normal)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "SliceQuery[0x60,0x80)",
+        "multi": "true",
+        "vertices": "1",
+        "percentDur": "25.47508238394715"
+      }
+    ]
+  },
+  "depth2": {
+    "kind": "depth2",
+    "totalMs": 5.825,
+    "steps": [
+      {
+        "name": "JanusGraphStep([],[uid.eq(room:K49-1216)])",
+        "ms": 1.149,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "19.728589211817688"
+        },
+        "nested": [
+          {
+            "name": "constructGraphCentricQuery",
+            "ms": 0.251,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "GraphCentricQuery",
+            "ms": 0.183,
+            "elements": null,
+            "traversers": null,
+            "annotations": {
+              "condition": "(uid = room:K49-1216)",
+              "orders": "[]",
+              "isFitted": "true",
+              "isOrdered": "true",
+              "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+              "index": "byUid"
+            },
+            "nested": [
+              {
+                "name": "backend-query",
+                "ms": 0.089,
+                "elements": 1,
+                "traversers": null,
+                "annotations": {
+                  "query": "byUid:multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}"
+                },
+                "nested": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JanusGraphMultiQueryStep",
+        "ms": 0.05,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "0.8656973538666888"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphNoOpBarrierVertexOnlyStep(2500)",
+        "ms": 0.008,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "0.150402320198678"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 0.449,
+        "elements": 189,
+        "traversers": 189,
+        "annotations": {
+          "condition": "(EDGE AND visibility:normal)",
+          "orders": "[]",
+          "isFitted": "true",
+          "isOrdered": "true",
+          "query": "SliceQuery[0x60,0x80)",
+          "multi": "true",
+          "vertices": "1",
+          "percentDur": "7.7154055781717865"
+        },
+        "nested": [
+          {
+            "name": "optimization",
+            "ms": 0.002,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "backend-query",
+            "ms": 0.023,
+            "elements": 189,
+            "traversers": null,
+            "annotations": {
+              "query": "SliceQuery[0x60,0x80)"
+            },
+            "nested": []
+          }
+        ]
+      },
+      {
+        "name": "JanusGraphMultiQueryStep",
+        "ms": 0.078,
+        "elements": 189,
+        "traversers": 189,
+        "annotations": {
+          "percentDur": "1.340506595936494"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphNoOpBarrierVertexOnlyStep(2500)",
+        "ms": 0.192,
+        "elements": 189,
+        "traversers": 155,
+        "annotations": {
+          "percentDur": "3.301761777280976"
+        },
+        "nested": []
+      },
+      {
+        "name": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 3.033,
+        "elements": 7940,
+        "traversers": 6526,
+        "annotations": {
+          "condition": "(EDGE AND visibility:normal)",
+          "orders": "[]",
+          "isFitted": "true",
+          "isOrdered": "true",
+          "query": "SliceQuery[0x60,0x80)",
+          "multi": "true",
+          "vertices": "155",
+          "percentDur": "52.07154220568556"
+        },
+        "nested": [
+          {
+            "name": "optimization",
+            "ms": 0.0,
+            "elements": null,
+            "traversers": null,
+            "annotations": {},
+            "nested": []
+          },
+          {
+            "name": "backend-query",
+            "ms": 0.506,
+            "elements": 6526,
+            "traversers": null,
+            "annotations": {
+              "query": "SliceQuery[0x60,0x80)"
+            },
+            "nested": []
+          }
+        ]
+      },
+      {
+        "name": "DedupGlobalStep(null,null)",
+        "ms": 0.773,
+        "elements": 117,
+        "traversers": 117,
+        "annotations": {
+          "percentDur": "13.270129570517437"
+        },
+        "nested": []
+      },
+      {
+        "name": "CountGlobalStep",
+        "ms": 0.09,
+        "elements": 1,
+        "traversers": 1,
+        "annotations": {
+          "percentDur": "1.5559653865246936"
+        },
+        "nested": []
+      }
+    ],
+    "indexes": [
+      {
+        "step": "GraphCentricQuery",
+        "ms": 0.183,
+        "condition": "(uid = room:K49-1216)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "multiKSQ[1]{KeySliceQuery(0x4689A0726F6F6D3A4B34392D313231B6)[0x00,0xFF)}",
+        "index": "byUid"
+      },
+      {
+        "step": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 0.449,
+        "condition": "(EDGE AND visibility:normal)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "SliceQuery[0x60,0x80)",
+        "multi": "true",
+        "vertices": "1",
+        "percentDur": "7.7154055781717865"
+      },
+      {
+        "step": "JanusGraphVertexStep(BOTH,vertex)",
+        "ms": 3.033,
+        "condition": "(EDGE AND visibility:normal)",
+        "orders": "[]",
+        "isFitted": "true",
+        "isOrdered": "true",
+        "query": "SliceQuery[0x60,0x80)",
+        "multi": "true",
+        "vertices": "155",
+        "percentDur": "52.07154220568556"
+      }
+    ]
+  }
+}

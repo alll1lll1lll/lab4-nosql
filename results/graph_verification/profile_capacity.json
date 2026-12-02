@@ -1,0 +1,65 @@
+{
+  "kind": "capacity",
+  "totalMs": 15.641,
+  "steps": [
+    {
+      "name": "JanusGraphStep([],[~label.eq(room), capacity.gte(100)])",
+      "ms": 15.641,
+      "elements": 6,
+      "traversers": 6,
+      "annotations": {
+        "percentDur": "100.0"
+      },
+      "nested": [
+        {
+          "name": "constructGraphCentricQuery",
+          "ms": 0.22,
+          "elements": null,
+          "traversers": null,
+          "annotations": {},
+          "nested": []
+        },
+        {
+          "name": "GraphCentricQuery",
+          "ms": 15.041,
+          "elements": null,
+          "traversers": null,
+          "annotations": {
+            "condition": "(~label = room AND capacity >= 100)",
+            "orders": "[]",
+            "isFitted": "false",
+            "isOrdered": "true",
+            "query": "[(capacity >= 100)]:byText",
+            "index": "byText",
+            "index_impl": "search"
+          },
+          "nested": [
+            {
+              "name": "backend-query",
+              "ms": 15.016,
+              "elements": 6,
+              "traversers": null,
+              "annotations": {
+                "query": "byText:[(capacity >= 100)]:byText"
+              },
+              "nested": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "step": "GraphCentricQuery",
+      "ms": 15.041,
+      "condition": "(~label = room AND capacity >= 100)",
+      "orders": "[]",
+      "isFitted": "false",
+      "isOrdered": "true",
+      "query": "[(capacity >= 100)]:byText",
+      "index": "byText",
+      "index_impl": "search"
+    }
+  ]
+}

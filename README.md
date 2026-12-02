@@ -21,10 +21,11 @@
 ## 1. Запуск
 
 ```bash
-docker compose up -d --wait          # Redis, MongoDB, 3 узла Cassandra, JanusGraph (~4 мин)
+docker compose up -d --wait          # Redis, MongoDB, 3 узла Cassandra, Elasticsearch, JanusGraph
 bash scripts/run-app.sh              # сборка и запуск бэкенда на :8080
 curl -X POST -H 'Person-Id: 100000' 'localhost:8080/api/admin/demo-data?count=20000'
-python scripts/smoke_test.py         # сквозная проверка лаб 1–4
+python scripts/smoke_test.py         # CRUD и журнал Cassandra (лабы 1–3)
+python scripts/check_graph.py        # сверка, индексы, поиск, обходы, права, GraphComputer (lab4)
 bash scripts/exp_graph_deep.sh       # эксперимент с глубоким обходом
 ```
 
@@ -34,6 +35,7 @@ bash scripts/exp_graph_deep.sh       # эксперимент с глубоки�
 | `lab4-cassandra-1..3` | кластер lab3: журнал событий (keyspace `booking_events`) и хранилище графа (keyspace `janusgraph`) |
 | `lab4-janusgraph` | JanusGraph Server 1.1.0 (TinkerPop 3.7.3), Gremlin на порту 8183 хоста |
 | `lab4-janusgraph-proxy` | socat: публикует Gremlin как обычный порт `8182` |
+| `lab4-elasticsearch` | Elasticsearch 8.15.3, backend mixed-индекса `byText`, порт `9200` |
 
 Контейнеры и подсеть переименованы (`lab4-*`, 172.31.0.0/24), чтобы не конфликтовать с остановленными
 контейнерами lab3.
@@ -95,8 +97,10 @@ person ──booked──▶ room
 
 На сервере `schema.default = none`: неизвестная метка или свойство — ошибка, а не молчаливое создание
 типа. Схема создаётся приложением при первом подключении (`GraphSchema.CREATE`, одна
-management-транзакция). Поэтому индексы сразу в статусе ENABLED, reindex не нужен. Миграции (новые
-ключи) применяются тем же скриптом.
+management-транзакция). Когда ключи новые, индексы сразу ENABLED. При добавлении `byText` к
+существующим данным приложение ждёт регистрации, выполняет REINDEX и проверяет ENABLED у всех
+полей. Повторный запуск продолжает незавершённую миграцию. Живые экземпляры графа принудительно
+не закрываются. Неуспешная регистрация или переиндексация не считается успешным подключением.
 
 | Индекс | Тип | Ключи | Зачем |
 |---|---|---|---|
@@ -106,9 +110,18 @@ management-транзакция). Поэтому индексы сразу в с
 | `edgesByEid` | composite (рёбра) | `eid` | поиск и идемпотентная перезапись ребра |
 | `expNodesByNo` | composite, только `exp_node` | `expRun`, `expNo` | старт обхода в эксперименте и удаление прогона |
 | `bookedByDate` | vertex-centric | `booked` по `eventDate` desc | заявки вершины в порядке даты без сортировки |
+| `byText` | mixed, Elasticsearch (`search`) | `name`: TEXT; `roomType`: STRING; `capacity`: Integer | полнотекст, точный тип и диапазон вместимости |
 
 `GET /api/graph/schema` возвращает статусы индексов, метки, кратности, параметры хранилища и число
 вершин и рёбер по типам.
+
+Провено: все три поля `byText` — ENABLED. `GET /api/graph/search` принимает
+`text`, `label`, `roomType`, `minCapacity`, `limit`; нужен хотя бы один поисковый фильтр.
+`textContains` ищет целое слово, а не произвольную подстроку: `text=Энтерпрайз` находит
+`room:K49-1216`. Результаты поиска по вместимости и типу сверены с `/api/rooms`:
+`capacity >= 100` — 6 помещений, `roomType=COWORKING` — 23. Elasticsearch обновляет поисковую
+видимость с небольшой задержкой после коммита (near-real-time); уникальность обеспечивает `byUid`,
+а не mixed-индекс.
 
 ## 3. Хранилище и согласованность
 
@@ -124,10 +137,12 @@ storage.cql.write-consistency-level = LOCAL_QUORUM
 - **RF = 3, QUORUM на чтение и запись: R + W = 2 + 2 > 3.** Любое чтение пересекается с последней
   успешной записью хотя бы на одной реплике. Граф, записанный синхронизацией, сразу виден обходам
   (read-your-writes), даже если запись и чтение попали на разные узлы.
-- **Уникальный индекс `byUid` держится на блокировках JanusGraph** (`graphindex_lock_`):
-  lock → проверка → запись. Это корректно только при согласованных чтениях. С `ONE` два параллельных
-  upsert одной вершины могли бы оба «не увидеть» друг друга и создать дубликат `uid`. Схема (management)
-  тоже хранится в Cassandra, и её устаревшее чтение — источник ошибок вида «метка не существует».
+- **Для уникального индекса `byUid` явно задан `ConsistencyModifier.LOCK`**:
+  lock → повторная проверка уникальности → запись. Одного `unique()` и LOCAL_QUORUM недостаточно
+  для защиты от двух транзакций, одновременно создающих один `uid`. Блокировка задаётся при
+  создании схемы и миграцией существующего индекса при подключении приложения; REINDEX для этого
+  не нужен. `/api/graph/schema` возвращает для `byUid` поле `consistency: "LOCK"`.
+  Схема (management) тоже хранится в Cassandra, поэтому для её чтения важен согласованный уровень.
 - **Отказоустойчивость.** QUORUM переживает потерю одного узла из трёх (проверено в lab3:
   `exp_quorum_loss.sh`). `ALL` сделал бы граф недоступным при любом выключенном узле.
 - **`LOCAL_`** — без межДЦ-задержек, если появится второй ДЦ. Сейчас ДЦ один, это то же, что QUORUM.
@@ -139,6 +154,15 @@ MongoDB граф догоняет за `sync-interval` (3 с). Всё, что м
 записью в граф, недоступность JanusGraph, массовая загрузка в обход сервисов), исправляет сверка
 (п. 4). Обходы прав доступа поэтому информационные: решение о бронировании по-прежнему принимает
 MongoDB (lab2).
+
+**Проверка LOCK.** Бэкенд запущен на новом порту `18081`.
+Существующий `byUid` мигрирован в LOCK без пересоздания данных, статус ENABLED.
+Изолированный тест на Cassandra открывает две транзакции, которые обе видят отсутствие одного uid
+и пытаются его создать: второй коммит отклонён с `PermanentLockingException`, остаётся одна вершина.
+Пройдены 8 тестов без пропусков, smoke CRUD/Cassandra и проверка графового API (поиск, profile,
+соседи, права, сверка, GraphComputer). Протоколы и схема:
+[`results/graph_lock_verification_2026-12-02`](results/graph_lock_verification_2026-12-02).
+Воспроизведение: `python scripts/check_graph.py --base http://localhost:18081`.
 
 ## 4. Синхронизация: сверка проекции с исходным хранилищем
 
@@ -292,12 +316,49 @@ result.graph().traversal().V().hasLabel(within(labels)).project('uid','label','c
 | `… .both().both().dedup().count()` | второй уровень: 41 вершина → **7 374 ребра** → 507 вершин; 78 % времени — второй `VertexStep` | 318 мс |
 | `g.V().has('exp_node','expRun',r).has('expNo',0)` | `index=expNodesByNo` (оба ключа, `isFitted=true`) | 3 мс |
 
+### Проверка mixed-индекса
+
+Отдельный прогон на Windows / Docker Desktop, JDK 21, JanusGraph 1.1.0, Elasticsearch 8.15.3,
+Cassandra 5.0 (3 реплики, LOCAL_QUORUM). Снимок: **627 вершин, 20 653 ребра**, включая 20 002
+бронирования; вершин эксперимента `exp_node` нет. Это одиночные замеры `profile()`, не медианы.
+Запрос сравнения: `/api/graph/profile?uid=room:K49-1216&name=Энтерпрайз%201216&eid=contains:K49:K49-1216`.
+
+| Обход | План | profile, мс |
+|---|---|---:|
+| `uid = room:K49-1216` | composite `byUid` | 5,212 |
+| `name = 'Энтерпрайз 1216'` | `fullscan=true`: TEXT mapping не поддерживает равенство | 53,737 |
+| `name textContains('Энтерпрайз')` | mixed `byText` | 13,140 |
+| `room.capacity >= 100` | mixed `byText`, 6 результатов | 21,455 |
+| `room.floor >= 3` | `fullscan=true`, поле не индексировано | 51,030 |
+
+Полнотекстовый запрос в этом прогоне быстрее полного скана по равенству примерно в 4,1 раза.
+Семантика запросов различается: TEXT индексирует токены, поэтому наличие `byText` не ускоряет
+`has('name', exactName)`. Для точного поиска по имени нужен отдельный STRING/TEXTSTRING mapping.
+На большом графе полный скан дополнительно читает вершины эксперимента; прежний таймаут в таблице
+выше получен именно на таком графе, а не в этом прогоне.
+
+Исходные ответы: [`profile_compare.json`](results/graph_verification/profile_compare.json),
+[`schema.json`](results/graph_verification/schema.json),
+[`search_capacity.json`](results/graph_verification/search_capacity.json).
+Вся проверка: `python scripts/check_graph.py`; протоколы —
+[`results/graph_verification`](results/graph_verification).
+Миграция поверх существующих данных и продолжение уже созданного индекса проверяются отдельным
+интеграционным тестом на изолированных графах (данные приложения не меняются):
+
+```powershell
+$env:GRAPH_INTEGRATION_HOST='localhost'
+.\gradlew.bat test --rerun --tests '*GraphSchemaIntegrationTest'
+```
+
+Порядок регистрации и REINDEX соответствует
+[жизненному циклу индексов JanusGraph](https://docs.janusgraph.org/v1.1/schema/index-management/index-lifecycle/).
+
 Выводы:
 
 - **Точечный поиск по индексу** не зависит от размера графа. Поиск по `name` без индекса читает
   все вершины хранилища, в том числе 100 000 вершин эксперимента.
 - **Composite-индекс работает только на равенство по всем ключам.** Для `expNodesByNo` нужны и `expRun`,
-  и `expNo`. Префиксный поиск или диапазон — уже mixed-индекс (Elasticsearch/Solr), в стенде его нет.
+  и `expNo`. Полнотекст и диапазон вместимости обслуживает mixed-индекс `byText` в Elasticsearch.
 - **`indexOnly(person)`** у `personsByRole`: в индекс попадают только люди, и запрос обязан содержать
   метку `person`.
 - **Стоимость обхода определяется числом рёбер, а не вершин.** На глубине 2 у человека 41 сосед, но
@@ -389,5 +450,6 @@ g.V().has('exp_node','expRun',run).has('expNo',0)
 | `events/DomainChangeEvent` | публикуется `EventRecorder` после коммита — сигнал синхронизации |
 | `service/organization/OrganizationStructureService` | иерархия, права, членство |
 | `model/Membership`, `AccessGrant`, `Building` | новые данные сценария |
-| `docker-compose.yml` | `janusgraph`, `janusgraph-proxy`, переименование контейнеров |
+| `docker-compose.yml` | `janusgraph`, `janusgraph-proxy`, `elasticsearch`, переименование контейнеров |
+| `scripts/check_graph.py` | воспроизводимая проверка API графа с сохранением ответов и планов |
 | `scripts/exp_graph_deep.sh` | эксперимент |

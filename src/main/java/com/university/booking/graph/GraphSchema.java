@@ -27,6 +27,34 @@ package com.university.booking.graph;
 public final class GraphSchema {
 
     public static final String CREATE = """
+            def ensureMixed = {
+              graph.tx().rollback()
+              def check = graph.openManagement()
+              def idx = check.getGraphIndex('byText')
+              def states = idx.getFieldKeys().collect { idx.getIndexStatus(it) }.unique()
+              check.rollback()
+              if (states == [SchemaStatus.ENABLED]) { return }
+              if (states.any { !(it in [SchemaStatus.INSTALLED, SchemaStatus.REGISTERED, SchemaStatus.ENABLED]) }) {
+                throw new IllegalStateException('byText: требуется ручное восстановление индекса: ' + states)
+              }
+              def registered = org.janusgraph.graphdb.database.management.ManagementSystem.awaitGraphIndexStatus(graph, 'byText')
+                  .status(SchemaStatus.REGISTERED, SchemaStatus.ENABLED)
+                  .timeout(5, java.time.temporal.ChronoUnit.MINUTES).call()
+              if (!registered.getSucceeded()) { throw new IllegalStateException('byText: регистрация не завершена: ' + registered) }
+              def reindex = graph.openManagement()
+              try {
+                def metrics = reindex.updateIndex(reindex.getGraphIndex('byText'), SchemaAction.REINDEX).get()
+                if (metrics.get(org.janusgraph.diskstorage.keycolumnvalue.scan.ScanMetrics.Metric.FAILURE) != 0) {
+                  throw new IllegalStateException('byText: ошибки переиндексации: ' + metrics)
+                }
+                reindex.commit()
+              } finally {
+                if (reindex.isOpen()) { reindex.rollback() }
+              }
+              def enabled = org.janusgraph.graphdb.database.management.ManagementSystem.awaitGraphIndexStatus(graph, 'byText')
+                  .status(SchemaStatus.ENABLED).timeout(5, java.time.temporal.ChronoUnit.MINUTES).call()
+              if (!enabled.getSucceeded()) { throw new IllegalStateException('byText: индекс не включён: ' + enabled) }
+            }
             // Вычисляемые ключи OLAP (GraphComputer пишет их в свойства вершин в памяти). При
             // schema.default=none они тоже должны быть объявлены, иначе VertexProgram падает с
             // "Property Key with given name does not exist".
@@ -35,6 +63,11 @@ public final class GraphSchema {
             if (mgmt.getVertexLabel('person') != null) {
               def missing = computeKeys.findAll { !mgmt.containsPropertyKey(it) }
               missing.each { mgmt.makePropertyKey(it).dataType(Object.class).cardinality(Cardinality.SINGLE).make() }
+              def uidIndex = mgmt.getGraphIndex('byUid')
+              if (mgmt.getConsistency(uidIndex) != org.janusgraph.core.schema.ConsistencyModifier.LOCK) {
+                mgmt.setConsistency(uidIndex, org.janusgraph.core.schema.ConsistencyModifier.LOCK)
+                missing << 'byUid:LOCK'
+              }
               // миграция: индекс byKind (ключ и индекс в одной транзакции — индекс сразу ENABLED)
               if (!mgmt.containsPropertyKey('kind')) {
                 def kindKey = mgmt.makePropertyKey('kind').dataType(String.class).cardinality(Cardinality.SINGLE).make()
@@ -54,22 +87,11 @@ public final class GraphSchema {
               }
               if (!missing) {
                 mgmt.rollback()
+                ensureMixed()
                 return 'exists'
               }
               mgmt.commit()
-              if (newMixed) {
-                // экземпляры, оставшиеся от прежних запусков сервера, не подтвердят REGISTERED
-                def m2 = graph.openManagement()
-                m2.getOpenInstances().findAll { !it.endsWith('(current)') }.each { m2.forceCloseInstance(it) }
-                m2.commit()
-                org.janusgraph.graphdb.database.management.ManagementSystem.awaitGraphIndexStatus(graph, 'byText')
-                    .status(SchemaStatus.REGISTERED).timeout(5, java.time.temporal.ChronoUnit.MINUTES).call()
-                def m3 = graph.openManagement()
-                m3.updateIndex(m3.getGraphIndex('byText'), SchemaAction.REINDEX).get()
-                m3.commit()
-                org.janusgraph.graphdb.database.management.ManagementSystem.awaitGraphIndexStatus(graph, 'byText')
-                    .status(SchemaStatus.ENABLED).timeout(5, java.time.temporal.ChronoUnit.MINUTES).call()
-              }
+              ensureMixed()
               return 'upgraded ' + missing
             }
             def str = { n -> mgmt.makePropertyKey(n).dataType(String.class).cardinality(Cardinality.SINGLE).make() }
@@ -107,7 +129,8 @@ public final class GraphSchema {
             mgmt.addConnection(booked, person, room)
             mgmt.addConnection(expLink, expNode, expNode)
 
-            mgmt.buildIndex('byUid', Vertex.class).addKey(uid).unique().buildCompositeIndex()
+            def newUidIndex = mgmt.buildIndex('byUid', Vertex.class).addKey(uid).unique().buildCompositeIndex()
+            mgmt.setConsistency(newUidIndex, org.janusgraph.core.schema.ConsistencyModifier.LOCK)
             mgmt.buildIndex('byKind', Vertex.class).addKey(kind).buildCompositeIndex()
             mgmt.buildIndex('personsByRole', Vertex.class).addKey(role).indexOnly(person).buildCompositeIndex()
             mgmt.buildIndex('edgesByEid', Edge.class).addKey(eid).buildCompositeIndex()
@@ -122,7 +145,6 @@ public final class GraphSchema {
             'created'
             """;
 
-    /** Состояние индексов — для GET /api/graph/schema. */
     public static final String DESCRIBE = """
             def storageInfo = {
               def c = graph.getConfiguration().getConfiguration()
@@ -135,10 +157,12 @@ public final class GraphSchema {
             try {
               def vertexIdx = mgmt.getGraphIndexes(Vertex.class).collect { i ->
                 [name: i.name(), type: i.isCompositeIndex() ? 'composite' : 'mixed', unique: i.isUnique(),
+                 consistency: i.isCompositeIndex() ? mgmt.getConsistency(i).toString() : null,
                  element: 'vertex', keys: i.getFieldKeys().collect { it.name() },
                  status: i.getFieldKeys().collect { i.getIndexStatus(it).toString() }.unique()] }
               def edgeIdx = mgmt.getGraphIndexes(Edge.class).collect { i ->
                 [name: i.name(), type: i.isCompositeIndex() ? 'composite' : 'mixed', unique: i.isUnique(),
+                 consistency: i.isCompositeIndex() ? mgmt.getConsistency(i).toString() : null,
                  element: 'edge', keys: i.getFieldKeys().collect { it.name() },
                  status: i.getFieldKeys().collect { i.getIndexStatus(it).toString() }.unique()] }
               def rel = mgmt.getRelationTypes(EdgeLabel.class).collectMany { l ->

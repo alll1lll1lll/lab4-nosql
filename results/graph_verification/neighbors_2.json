@@ -1,0 +1,89 @@
+{
+  "start": {
+    "uid": "person:100000",
+    "label": "person",
+    "name": "Администратор Главный"
+  },
+  "depth": 2,
+  "direction": "both",
+  "edgeLabels": [
+    "member_of",
+    "part_of",
+    "can_access",
+    "contains",
+    "booked"
+  ],
+  "levels": [
+    {
+      "depth": 1,
+      "edgesTraversed": 1,
+      "newVertices": 1,
+      "byLabel": {
+        "organization": 1
+      },
+      "items": [
+        {
+          "uid": "organization:itmo",
+          "label": "organization",
+          "name": "Университет ИТМО",
+          "depth": 1,
+          "viaEdge": "member_of",
+          "viaEid": "member_of:100000:itmo",
+          "from": "person:100000"
+        }
+      ],
+      "truncated": false
+    },
+    {
+      "depth": 2,
+      "edgesTraversed": 5,
+      "newVertices": 4,
+      "byLabel": {
+        "organization": 3,
+        "building": 1
+      },
+      "items": [
+        {
+          "uid": "organization:pikt",
+          "label": "organization",
+          "name": "Факультет ПИиКТ",
+          "depth": 2,
+          "viaEdge": "part_of",
+          "viaEid": "part_of:pikt:itmo",
+          "from": "organization:itmo"
+        },
+        {
+          "uid": "organization:student-council",
+          "label": "organization",
+          "name": "Студенческий совет ИТМО",
+          "depth": 2,
+          "viaEdge": "part_of",
+          "viaEid": "part_of:student-council:itmo",
+          "from": "organization:itmo"
+        },
+        {
+          "uid": "organization:fitip",
+          "label": "organization",
+          "name": "Факультет ИТиП",
+          "depth": 2,
+          "viaEdge": "part_of",
+          "viaEid": "part_of:fitip:itmo",
+          "from": "organization:itmo"
+        },
+        {
+          "uid": "building:GR",
+          "label": "building",
+          "name": "пер. Гривцова, 14-16",
+          "depth": 2,
+          "viaEdge": "can_access",
+          "viaEid": "can_access:itmo:building:GR",
+          "from": "organization:itmo"
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "totalVertices": 5,
+  "totalEdges": 6,
+  "elapsedMs": 70
+}

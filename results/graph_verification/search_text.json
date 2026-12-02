@@ -1,0 +1,14 @@
+{
+  "index": "byText (mixed, Elasticsearch)",
+  "count": 1,
+  "elapsedMs": 27,
+  "items": [
+    {
+      "uid": "room:K49-1216",
+      "label": "room",
+      "name": "Энтерпрайз 1216",
+      "capacity": 10,
+      "roomType": "COWORKING"
+    }
+  ]
+}

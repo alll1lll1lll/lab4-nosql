@@ -1,0 +1,1213 @@
+{
+  "person": {
+    "uid": "person:200000",
+    "label": "person",
+    "name": "Демо Пользователь"
+  },
+  "role": "TEACHER",
+  "memberships": [
+    "organization:pikt",
+    "organization:student-council"
+  ],
+  "roomsReachable": 59,
+  "roomsAllowed": 59,
+  "rooms": [
+    {
+      "room": "room:GR-327-1",
+      "name": "Переговорная 327/1",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-1"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-1"
+        }
+      ]
+    },
+    {
+      "room": "room:GR-327-2",
+      "name": "Переговорная 327/2",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-2"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-2"
+        }
+      ]
+    },
+    {
+      "room": "room:GR-327-3",
+      "name": "Переговорная 327/3",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-3"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-327-3"
+        }
+      ]
+    },
+    {
+      "room": "room:GR-330-1",
+      "name": "Переговорная 330/1",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-330-1"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-330-1"
+        }
+      ]
+    },
+    {
+      "room": "room:GR-330-2",
+      "name": "Переговорная 330/2",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-330-2"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-330-2"
+        }
+      ]
+    },
+    {
+      "room": "room:GR-334-1",
+      "name": "Переговорная 334/1",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "унаследовано от родительской организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-334-1"
+        },
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council",
+            "organization:itmo"
+          ],
+          "grantTarget": "building:GR",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:student-council -part_of-> organization:itmo -can_access(BOOK)-> building:GR -contains-> room:GR-334-1"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1200",
+      "name": "Форум (Амфитеатр) 1200",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1200"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1212",
+      "name": "Антре 1212",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1212"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1214",
+      "name": "Тысячелетний сокол 1214",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1214"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1215",
+      "name": "Тардис 1215",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1215"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1216",
+      "name": "Энтерпрайз 1216",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1216"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1217",
+      "name": "Золотое сердце 1217",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1217"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1218",
+      "name": "Светлячок 1218",
+      "level": "BOOK",
+      "teacherOnly": true,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1218"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1229",
+      "name": "Аудитория 1229",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1229"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1311",
+      "name": "Переговорка 1311",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1311"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1312",
+      "name": "Конференц-зал 1312",
+      "level": "MANAGE",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:student-council",
+          "orgChain": [
+            "organization:student-council"
+          ],
+          "grantTarget": "room:K49-1312",
+          "level": "MANAGE",
+          "explanation": "person:200000 -member_of-> organization:student-council -can_access(MANAGE)-> room:K49-1312"
+        },
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1312"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1314",
+      "name": "Переговорка 1314",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1314"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1316",
+      "name": "Аудитория 1316",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1316"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1318",
+      "name": "Аудитория 1318",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1318"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1320",
+      "name": "Аудитория 1320",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1320"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1324",
+      "name": "Аудитория 1324",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1324"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1327",
+      "name": "Аудитория 1327",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1327"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1328",
+      "name": "Аудитория 1328",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1328"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1330",
+      "name": "Аудитория 1330",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1330"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1333",
+      "name": "Аудитория 1333",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1333"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1338",
+      "name": "Аудитория 1338",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1338"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1404",
+      "name": "Аудитория 1404",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1404"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1405",
+      "name": "Аудитория 1405",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1405"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1410",
+      "name": "Аудитория 1410",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1410"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1415",
+      "name": "Аудитория 1415",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1415"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1419",
+      "name": "Аудитория 1419",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1419"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1428",
+      "name": "Аудитория 1428",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1428"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1506",
+      "name": "Аудитория 1506",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1506"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1509",
+      "name": "Аудитория 1509",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1509"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1512",
+      "name": "Аудитория 1512",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1512"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-1516",
+      "name": "Аудитория 1516",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-1516"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2101",
+      "name": "Лекторий 2101",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2101"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2109",
+      "name": "Переговорка 2109 (круглый стол)",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2109"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2110",
+      "name": "Аудитория 2110",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2110"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2112",
+      "name": "Аудитория 2112",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2112"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2113",
+      "name": "Аудитория 2113",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2113"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2115",
+      "name": "Переговорка 2115",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2115"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2201",
+      "name": "Аудитория 2201",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2201"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2304",
+      "name": "Аудитория 2304",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2304"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2305",
+      "name": "Аудитория 2305",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2305"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2308",
+      "name": "Аудитория 2308",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2308"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2314",
+      "name": "Аудитория 2314",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2314"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2316",
+      "name": "Аудитория 2316",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2316"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2326",
+      "name": "Аудитория 2326",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2326"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2330",
+      "name": "Аудитория 2330",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2330"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2336",
+      "name": "Аудитория 2336",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2336"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2337",
+      "name": "Аудитория 2337",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2337"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2403",
+      "name": "Аудитория 2403",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2403"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2407",
+      "name": "Аудитория 2407",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2407"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2412",
+      "name": "Аудитория 2412",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2412"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2414",
+      "name": "Аудитория 2414",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2414"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2416",
+      "name": "Аудитория 2416",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2416"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2426",
+      "name": "Аудитория 2426",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2426"
+        }
+      ]
+    },
+    {
+      "room": "room:K49-2430",
+      "name": "Аудитория 2430",
+      "level": "BOOK",
+      "teacherOnly": false,
+      "allowed": true,
+      "reason": "право организации",
+      "paths": [
+        {
+          "member": "organization:pikt",
+          "orgChain": [
+            "organization:pikt"
+          ],
+          "grantTarget": "building:K49",
+          "level": "BOOK",
+          "explanation": "person:200000 -member_of-> organization:pikt -can_access(BOOK)-> building:K49 -contains-> room:K49-2430"
+        }
+      ]
+    }
+  ],
+  "elapsedMs": 996
+}

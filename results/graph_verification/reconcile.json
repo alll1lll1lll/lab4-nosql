@@ -1,0 +1,22 @@
+{
+  "mode": "FULL",
+  "dryRun": false,
+  "startedAt": "2026-12-01T09:21:06.139109800Z",
+  "readMs": 763,
+  "applyMs": 0,
+  "expected": {
+    "edges": 20653,
+    "vertices": 627
+  },
+  "actual": {
+    "edges": 20653,
+    "vertices": 627
+  },
+  "diff": {},
+  "byLabel": {},
+  "applied": {},
+  "samples": [],
+  "danglingCount": 0,
+  "dangling": [],
+  "consistent": true
+}
