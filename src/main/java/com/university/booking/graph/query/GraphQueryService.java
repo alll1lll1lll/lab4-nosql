@@ -236,7 +236,7 @@ public class GraphQueryService {
 
     private Map<String, String> organizationParents() {
         Map<String, String> parents = new HashMap<>();
-        graph.g().V().hasLabel(GraphModel.ORGANIZATION)
+        graph.g().V().has("kind", GraphModel.ORGANIZATION)
                 .<Object>project("uid", "parent")
                 .by(values("uid")).by(coalesce(__.out(GraphModel.PART_OF).values("uid"), constant("")))
                 .toList().forEach(m -> {
