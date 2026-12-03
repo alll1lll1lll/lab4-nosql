@@ -70,6 +70,7 @@ public class MigrationService {
                                 Document filter, List<Document> pipeline, boolean intermediate) {
         UpdateResult result = collection.updateMany(filter, pipeline,
                 new UpdateOptions().bypassDocumentValidation(intermediate));
+
         MigrationResult migration = new MigrationResult(name, result.getMatchedCount(), result.getModifiedCount(),
                 LocalDateTime.now());
 

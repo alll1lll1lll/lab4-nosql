@@ -28,9 +28,6 @@ import static org.apache.tinkerpop.gremlin.process.traversal.dsl.graph.__.outV;
 import static org.apache.tinkerpop.gremlin.process.traversal.dsl.graph.__.select;
 import static org.apache.tinkerpop.gremlin.process.traversal.dsl.graph.__.values;
 
-/**
- * OLTP-обходы графа (Gremlin bytecode через удалённый GraphTraversalSource).
- */
 @Service
 @RequiredArgsConstructor
 public class GraphQueryService {
@@ -39,12 +36,9 @@ public class GraphQueryService {
 
     private final GraphConnector graph;
 
-    // ================================================================== соседи
-
     public record VertexInfo(String uid, String label, String name) {
     }
 
-    /** Сосед: вершина, глубина и ребро, по которому до неё дошли впервые. */
     public record Neighbor(String uid, String label, String name, int depth, String viaEdge, String viaEid,
                            String from) {
     }
@@ -57,11 +51,6 @@ public class GraphQueryService {
                                     List<Level> levels, int totalVertices, int totalEdges, long elapsedMs) {
     }
 
-    /**
-     * Соседи на глубине 1 и 2 (до 3). Обход идёт по уровням: на каждом шаге из текущего фронта
-     * берутся инцидентные рёбра заданных типов и направления, новые вершины становятся фронтом.
-     * Вершина учитывается на минимальной глубине, на которой встретилась (как в BFS).
-     */
     public NeighborsResponse neighbors(String uid, int depth, String direction, List<String> edgeLabels, int limit) {
         if (depth < 1 || depth > 3) {
             throw new ValidationException("depth должен быть 1, 2 или 3");
@@ -126,8 +115,6 @@ public class GraphQueryService {
                 totalEdges, (System.nanoTime() - t0) / 1_000_000);
     }
 
-    // ================================================================== наследование прав
-
     public record AccessPath(String member, List<String> orgChain, String grantTarget, String level,
                              String explanation) {
     }
@@ -140,13 +127,6 @@ public class GraphQueryService {
                                  int roomsAllowed, List<RoomAccess> rooms, long elapsedMs) {
     }
 
-    /**
-     * Какие помещения доступны человеку по наследованию прав:
-     * person -member_of-> org (-part_of-> родитель)* -can_access-> building -contains-> room
-     * или ... -can_access-> room. Права родительской организации действуют для всех дочерних;
-     * право на корпус — для всех его помещений. Помещения teacherOnly студенту недоступны,
-     * администратору доступно всё.
-     */
     public AccessResponse access(String personId, String onlyRoomId) {
         long t0 = System.nanoTime();
         String personUid = GraphModel.uid(GraphModel.PERSON, personId);
@@ -278,8 +258,6 @@ public class GraphQueryService {
         }
         return chain;
     }
-
-    // ================================================================== общие
 
     public VertexInfo vertex(String uid) {
         if (uid == null || !uid.contains(":")) {

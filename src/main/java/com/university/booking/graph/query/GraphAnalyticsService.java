@@ -16,22 +16,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * OLAP-алгоритм (связные компоненты через GraphComputer), profile() и описание схемы.
- * Выполняется Groovy-скриптами на сервере: GraphComputer и TraversalMetrics удобнее
- * разобрать там и вернуть простую Map.
- */
+
 @Service
 @RequiredArgsConstructor
 public class GraphAnalyticsService {
 
-    /**
-     * Связные компоненты (слабые: направление рёбер игнорируется) — ConnectedComponentVertexProgram
-     * на FulgoraGraphComputer (встроенный OLAP JanusGraph, graph.compute()). vertices()/edges()
-     * ограничивают подграф: только вершины предметной области и выбранные типы рёбер. Программа
-     * запускается напрямую, а не через g.withComputer(): тогда нужен лишь один вычисляемый ключ
-     * 'component' (при schema.default=none каждый ключ должен быть объявлен в схеме).
-     */
     static final String CONNECTED_COMPONENTS = """
             import org.apache.tinkerpop.gremlin.process.computer.clustering.connected.ConnectedComponentVertexProgram
             def el = edgeLabels as String[]
@@ -52,8 +41,6 @@ public class GraphAnalyticsService {
               .toList()
             """;
 
-
-    /** Выполнить один из фиксированных обходов с profile() и вернуть метрики шагов. */
     static final String PROFILE = """
             import java.util.concurrent.TimeUnit
             def toMap
@@ -80,12 +67,10 @@ public class GraphAnalyticsService {
               default: throw new IllegalArgumentException('unknown kind ' + kind)
             }
             def metrics = t.profile().next()
-            // Map оборачивается в список: Gremlin Server разворачивает Map верхнего уровня на записи
             [[kind: kind, totalMs: metrics.getDuration(TimeUnit.MICROSECONDS) / 1000.0,
               steps: metrics.getMetrics().collect { toMap(it) }]]
             """;
 
-    /** Поиск по mixed-индексу byText: полнотекст по name, точное roomType, диапазон capacity. */
     static final String SEARCH = """
             def t = g.V()
             if (vertexLabel) { t = t.hasLabel(vertexLabel) }
@@ -109,8 +94,6 @@ public class GraphAnalyticsService {
 
     private final GraphConnector graph;
 
-    // ================================================================== компоненты
-
     public record Component(String id, int size, Map<String, Integer> byLabel, List<String> sample) {
     }
 
@@ -119,27 +102,25 @@ public class GraphAnalyticsService {
                                      long elapsedMs) {
     }
 
-    /**
-     * @param edges "access" — только структура прав (member_of, part_of, can_access, contains):
-     *              показывает «острова» прав (организация без родителя, люди без членства);
-     *              "all" — вместе с заявками booked.
-     */
     public ComponentsResponse components(String edges, int top) {
         List<String> edgeLabels = switch (edges == null ? "access" : edges) {
             case "access" -> GraphModel.ACCESS_EDGE_LABELS;
             case "all" -> GraphModel.EDGE_LABELS;
             default -> throw new ValidationException("edges: access | all");
         };
+
         long t0 = System.nanoTime();
         Map<String, Object> bindings = new HashMap<>();
         bindings.put("labels", GraphModel.VERTEX_LABELS);
         bindings.put("edgeLabels", edgeLabels);
         Map<String, List<String[]>> byComponent = new HashMap<>();
+
         for (Result r : graph.script(CONNECTED_COMPONENTS, bindings)) {
             Map<String, Object> row = GraphQueryService.asMap(r.getObject());
             byComponent.computeIfAbsent(String.valueOf(row.get("component")), k -> new ArrayList<>())
                     .add(new String[]{(String) row.get("uid"), (String) row.get("label")});
         }
+
         List<Component> all = new ArrayList<>();
         Map<Integer, Integer> histogram = new TreeMap<>();
         int vertices = 0;
@@ -159,6 +140,7 @@ public class GraphAnalyticsService {
         }
         all.sort(Comparator.comparingInt(Component::size).reversed().thenComparing(Component::id));
         int singletons = (int) all.stream().filter(c -> c.size() == 1).count();
+
         return new ComponentsResponse(edges, edgeLabels, vertices, all.size(), singletons, histogram,
                 all.stream().limit(top).toList(), (System.nanoTime() - t0) / 1_000_000);
     }
@@ -177,9 +159,6 @@ public class GraphAnalyticsService {
         return i < 0 ? 9 : i;
     }
 
-    // ================================================================== profile
-
-    /** profile() одного обхода: kind из фиксированного списка (см. PROFILE). */
     public Map<String, Object> profile(String kind, Map<String, Object> params) {
         Map<String, Object> bindings = new HashMap<>(params);
         bindings.put("kind", kind);
@@ -189,14 +168,10 @@ public class GraphAnalyticsService {
         Map<String, Object> raw = GraphQueryService.asMap(graph.scriptOne(PROFILE, bindings));
         Map<String, Object> result = new LinkedHashMap<>(raw);
         result.put("indexes", collectIndexInfo(raw));
+
         return result;
     }
 
-    /**
-     * Сравнение планов: точечный поиск по индексу byUid против поиска по неиндексированному name
-     * (полный скан), индекс personsByRole, индекс рёбер edgesByEid, vertex-centric индекс
-     * bookedByDate и обходы глубины 1 и 2.
-     */
     public Map<String, Object> compare(String uid, String name, String eid, String role, String fromDate) {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("uid (byUid)", profile("uid", Map.of("arg", uid)));
@@ -250,8 +225,6 @@ public class GraphAnalyticsService {
         }
     }
 
-    // ================================================================== поиск (mixed)
-
     public Map<String, Object> search(String text, String label, String roomType, Integer minCapacity, int limit) {
         if ((text == null || text.isBlank()) && roomType == null && minCapacity == null) {
             throw new ValidationException("Нужен хотя бы один из параметров: text, roomType, minCapacity");
@@ -277,8 +250,6 @@ public class GraphAnalyticsService {
         result.put("items", items);
         return result;
     }
-
-    // ================================================================== схема
 
     public Map<String, Object> schema() {
         Map<String, Object> result = new LinkedHashMap<>(GraphQueryService.asMap(

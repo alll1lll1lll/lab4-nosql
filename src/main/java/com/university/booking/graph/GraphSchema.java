@@ -1,29 +1,5 @@
 package com.university.booking.graph;
 
-/**
- * Схема графа (выполняется на JanusGraph Server через ManagementSystem). Схема явная:
- * на сервере schema.default = none, поэтому неизвестный label или свойство — ошибка, а не
- * молчаливое создание типа.
- *
- * <p>Индексы:
- * <ul>
- *   <li>{@code byUid} — composite, unique: стабильный идентификатор вершины ("person:100000").
- *       Через него идут все точечные поиски и сверка с MongoDB.</li>
- *   <li>{@code byKind} — composite по типу вершины предметной области (kind = label): полная
- *       сверка читает вершины через индекс, а не сканом всего графа (в нём могут быть 100k+
- *       вершин эксперимента).</li>
- *   <li>{@code personsByRole} — composite по role, только для label person.</li>
- *   <li>{@code edgesByEid} — composite по стабильному идентификатору ребра.</li>
- *   <li>{@code expNodesByNo} — composite по номеру вершины эксперимента.</li>
- *   <li>{@code byText} — mixed (бэкенд search = Lucene): name как TEXT (полнотекстовый поиск
- *       textContains), roomType как STRING, capacity — числовые диапазоны. Хранится вне Cassandra
- *       и обновляется асинхронно; уникальность не поддерживает.</li>
- *   <li>{@code bookedByDate} — vertex-centric индекс рёбер booked по дате (история бронирований
- *       одной аудитории или человека читается в порядке даты без сортировки).</li>
- * </ul>
- * Ключи и индексы создаются в одной management-транзакции, поэтому индексы сразу ENABLED и
- * reindex не нужен.
- */
 public final class GraphSchema {
 
     public static final String CREATE = """
@@ -55,9 +31,6 @@ public final class GraphSchema {
                   .status(SchemaStatus.ENABLED).timeout(5, java.time.temporal.ChronoUnit.MINUTES).call()
               if (!enabled.getSucceeded()) { throw new IllegalStateException('byText: индекс не включён: ' + enabled) }
             }
-            // Вычисляемые ключи OLAP (GraphComputer пишет их в свойства вершин в памяти). При
-            // schema.default=none они тоже должны быть объявлены, иначе VertexProgram падает с
-            // "Property Key with given name does not exist".
             def computeKeys = ['component', 'gremlin.traversalVertexProgram.haltedTraversers']
             mgmt = graph.openManagement()
             if (mgmt.getVertexLabel('person') != null) {
@@ -68,14 +41,11 @@ public final class GraphSchema {
                 mgmt.setConsistency(uidIndex, org.janusgraph.core.schema.ConsistencyModifier.LOCK)
                 missing << 'byUid:LOCK'
               }
-              // миграция: индекс byKind (ключ и индекс в одной транзакции — индекс сразу ENABLED)
               if (!mgmt.containsPropertyKey('kind')) {
                 def kindKey = mgmt.makePropertyKey('kind').dataType(String.class).cardinality(Cardinality.SINGLE).make()
                 mgmt.buildIndex('byKind', Vertex.class).addKey(kindKey).buildCompositeIndex()
                 missing << 'kind'
               }
-              // миграция: mixed-индекс byText поверх УЖЕ существующих ключей. Индекс по старым данным
-              // проходит жизненный цикл INSTALLED -> REGISTERED -> (REINDEX) -> ENABLED.
               def newMixed = mgmt.getGraphIndex('byText') == null
               if (newMixed) {
                 mgmt.buildIndex('byText', Vertex.class)
@@ -169,7 +139,6 @@ public final class GraphSchema {
                 mgmt.getRelationIndexes(l).collect { r -> [name: r.name(), type: 'vertex-centric', edge: l.name(),
                    direction: r.getDirection().toString(), sortKey: r.getSortKey().collect { it.name() },
                    status: r.getIndexStatus().toString()] } }
-              // в списке: Map верхнего уровня Gremlin Server развернул бы на отдельные записи
               [[indexes: vertexIdx + edgeIdx + rel,
                vertexLabels: mgmt.getVertexLabels().collect { it.name() },
                edgeLabels: mgmt.getRelationTypes(EdgeLabel.class).collect { [name: it.name(), multiplicity: it.multiplicity().toString()] },

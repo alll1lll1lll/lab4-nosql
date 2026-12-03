@@ -38,26 +38,15 @@ import static com.university.booking.graph.projection.GraphModel.PERSON;
 import static com.university.booking.graph.projection.GraphModel.ROOM;
 import static com.university.booking.graph.projection.GraphModel.uid;
 
-/**
- * Строит ожидаемый граф из исходного хранилища (MongoDB). Это «эталон», с которым сверяется
- * JanusGraph.
- *
- * <p>Небольшие коллекции (persons, organizations, rooms) читаются целиком. Заявки (их могут быть
- * десятки тысяч) при частичной сверке читаются только для затронутых людей и помещений.
- * Ссылки на несуществующие объекты (членство в удалённой организации, право на удалённое
- * помещение, заявка удалённого человека) в граф не попадают и попадают в отчёт как «висячие».
- */
 @Component
 @RequiredArgsConstructor
 public class ProjectionBuilder {
 
     private final MongoTemplate mongo;
 
-    /** Ожидаемый граф. */
     public record Projection(Map<String, VertexSpec> vertices, Map<String, EdgeSpec> edges,
                              List<String> dangling) {
 
-        /** Оставить только вершины из scope и рёбра, у которых хотя бы один конец в scope. */
         public Projection restrictTo(Set<String> scope) {
             Map<String, EdgeSpec> e = edges.values().stream()
                     .filter(x -> scope.contains(x.out()) || scope.contains(x.in()))
@@ -76,16 +65,10 @@ public class ProjectionBuilder {
         return build(null);
     }
 
-    /**
-     * Проекция для частичной сверки: все вершины и рёбра структуры, а заявки — только людей и
-     * помещений из scope. Сверяющий сам сужает её через {@link Projection#restrictTo}; полная
-     * карта вершин нужна, чтобы досоздать отсутствующий конец ребра.
-     */
     public Projection forScope(Set<String> scope) {
         return build(scope, null);
     }
 
-    /** Структура (без заявок) плюс рёбра booked только для перечисленных заявок. */
     public Projection forBookings(Collection<String> bookingIds) {
         return build(Set.of(), bookingIds);
     }
@@ -190,7 +173,7 @@ public class ProjectionBuilder {
             if (bookingIds.isEmpty()) {
                 return;
             }
-            // Spring Data хранит String-id, похожий на ObjectId, как ObjectId
+
             List<Object> ids = new ArrayList<>();
             for (String id : bookingIds) {
                 ids.add(id);

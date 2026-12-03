@@ -164,11 +164,6 @@ public class DemoDataService {
                 .build();
     }
 
-    /**
-     * Членство демо-пользователя (lab4) детерминировано по номеру, чтобы повторный вызов давал те же
-     * организации: 40 % pikt, 25 % fitip, 15 % student-council, 10 % robotics-club, 5 % t-bank,
-     * 5 % без организации; каждый седьмой состоит ещё и в студсовете.
-     */
     static List<Membership> demoMemberships(int i) {
         int bucket = Math.floorMod(i * 37, 100);
         String org = bucket < 40 ? "pikt" : bucket < 65 ? "fitip" : bucket < 80 ? "student-council"

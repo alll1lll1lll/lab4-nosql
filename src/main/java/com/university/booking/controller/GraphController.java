@@ -23,10 +23,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Графовая проекция (JanusGraph): обходы, наследование прав, связные компоненты, profile(),
- * синхронизация с MongoDB и эксперимент с глубоким обходом.
- */
 @RestController
 @RequestMapping("/api/graph")
 @AllArgsConstructor
@@ -37,8 +33,6 @@ public class GraphController {
     private final GraphSyncService sync;
     private final GraphExperimentService experiment;
     private final AccessService accessService;
-
-    // ---------------------------------------------------------------- обходы
 
     @GetMapping("/neighbors/{uid}")
     public ResponseEntity<GraphQueryService.NeighborsResponse> neighbors(
@@ -52,7 +46,6 @@ public class GraphController {
         return ResponseEntity.ok(queries.neighbors(uid, depth, direction, labels, Math.max(0, limit)));
     }
 
-    /** Доступные помещения по наследованию прав. Свои — любому, чужие — только администратору. */
     @GetMapping("/access/{personId}")
     public ResponseEntity<GraphQueryService.AccessResponse> access(
             @PathVariable("personId") String personId,
@@ -69,8 +62,6 @@ public class GraphController {
         requireSelfOrAdmin(personId, currentPersonId);
         return ResponseEntity.ok(queries.access(personId, roomId));
     }
-
-    // ---------------------------------------------------------------- алгоритмы и схема
 
     @AdminOnly
     @GetMapping("/components")
@@ -91,7 +82,6 @@ public class GraphController {
         return ResponseEntity.ok(analytics.compare(uid, name, eid, role, fromDate));
     }
 
-    /** profile() одного обхода: uid, name, text, capacity, floor, role, eid, depth1, depth2, bookedByDate, deep. */
     @AdminOnly
     @GetMapping("/profile/{kind}")
     public ResponseEntity<Map<String, Object>> profileOne(
@@ -104,7 +94,6 @@ public class GraphController {
                 "startNo", startNo)));
     }
 
-    /** Поиск по mixed-индексу (слово целиком): /api/graph/search?text=аудитория&label=room&minCapacity=50 */
     @GetMapping("/search")
     public ResponseEntity<Map<String, Object>> search(
             @RequestParam(name = "text", required = false) String text,
@@ -121,7 +110,6 @@ public class GraphController {
         return ResponseEntity.ok(analytics.schema());
     }
 
-    // ---------------------------------------------------------------- синхронизация
 
     @AdminOnly
     @PostMapping("/sync/reconcile")
@@ -143,8 +131,6 @@ public class GraphController {
     public ResponseEntity<Map<String, Object>> syncStatus() {
         return ResponseEntity.ok(sync.status());
     }
-
-    // ---------------------------------------------------------------- эксперимент
 
     @AdminOnly
     @PostMapping("/experiment/generate")

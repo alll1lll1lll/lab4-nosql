@@ -119,12 +119,14 @@ public class GlobalExceptionHandler {
         List<String> errors = ex.getBindingResult().getFieldErrors().stream()
                 .map(fe -> fe.getField() + ": " + fe.getDefaultMessage())
                 .collect(Collectors.toList());
+
         ErrorResponse body = ErrorResponse.builder()
                 .status(HttpStatus.BAD_REQUEST.value())
                 .message("Validation failed")
                 .errors(errors)
                 .timestamp(LocalDateTime.now())
                 .build();
+
         return ResponseEntity.badRequest().body(body);
     }
 

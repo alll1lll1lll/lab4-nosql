@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
-/** Корпуса, выведенные из помещений (своей коллекции у корпусов нет). */
 @Service
 @RequiredArgsConstructor
 public class BuildingCatalog {

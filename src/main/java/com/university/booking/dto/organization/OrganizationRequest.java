@@ -24,6 +24,5 @@ public class OrganizationRequest {
 
     private Boolean active;
 
-    /** Родительская организация (lab4), необязательно. */
     private String parentId;
 }

@@ -109,6 +109,7 @@ public class HotPartitionExperimentService {
         List<PartitionReport> bucketed = new ArrayList<>();
         List<BucketInfo> filled = new ArrayList<>();
         Map<String, Long> rf1Bucketed = new TreeMap<>();
+
         for (BucketInfo b : eventStore.buckets(STREAM)) {
             PartitionReport report = partition("(" + TYPE + ", " + b.bucket() + ")", s, props.keyspace(),
                     main.keysByTypeBucket().bind(TYPE, b.bucket()), rf1.keysByTypeBucket().bind(TYPE, b.bucket()),
@@ -118,10 +119,13 @@ public class HotPartitionExperimentService {
                 filled.add(b);
             }
         }
+
         if (filled.isEmpty()) {
             throw new ValidationException("Нет данных: сначала POST /api/admin/cassandra/experiments/hot-partition/fill");
         }
+
         Map<String, Long> rf1Unbucketed = new TreeMap<>();
+
         PartitionReport unbucketed = partition("(" + TYPE + ")", s, props.keyspace(),
                 main.keysUnbucketed().bind(TYPE), rf1.keysUnbucketed().bind(TYPE), rf1Unbucketed);
 
@@ -138,6 +142,7 @@ public class HotPartitionExperimentService {
         catalog.forEach(b -> c.session().execute(st.deleteByTypeBucket().bind(TYPE, b.bucket())));
         c.session().execute(st.deleteUnbucketed().bind(TYPE));
         CassandraSchema.drop(c.session(), RF1_KEYSPACE);
+
         return new HotPartitionResetReport(catalog.size(), RF1_KEYSPACE);
     }
 
@@ -164,6 +169,7 @@ public class HotPartitionExperimentService {
         for (int bucket = 0; bucket < PROJECTED_BUCKETS; bucket++) {
             ClusterTopology.replicas(s, RF1_KEYSPACE, st.keysByTypeBucket().bind(TYPE, bucket))
                     .forEach(node -> owners.merge(node, 1, Integer::sum));
+
         }
         return owners;
     }

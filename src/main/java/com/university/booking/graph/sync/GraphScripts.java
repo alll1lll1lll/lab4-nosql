@@ -1,15 +1,7 @@
 package com.university.booking.graph.sync;
 
-/**
- * Groovy-скрипты чтения и пакетной записи проекции. Выполняются на JanusGraph Server одной
- * транзакцией на пакет; результат всегда — списки Map со строками и числами.
- */
 final class GraphScripts {
 
-    /**
-     * Вершины: по списку uid (частичная сверка), через индекс byKind (полная) или сканом по
-     * меткам (FULL_SCAN — находит и вершины, записанные в обход синхронизации без kind).
-     */
     static final String READ_VERTICES = """
             (uids != null ? g.V().has('uid', within(uids))
               : scan ? g.V().hasLabel(within(labels)) : g.V().has('kind', within(labels)))
@@ -18,7 +10,6 @@ final class GraphScripts {
               .toList()
             """;
 
-    /** Рёбра заданных типов (полная), инцидентные вершинам из uids (частичная) или по eid. */
     static final String READ_EDGES = """
             def t
             if (eids != null) { t = g.E().has('eid', within(eids)) }
@@ -35,7 +26,6 @@ final class GraphScripts {
               .toList()
             """;
 
-    /** Какие из uid уже есть в графе. */
     static final String EXISTING_UIDS = "g.V().has('uid', within(uids)).values('uid').toList()";
 
     static final String UPSERT_VERTICES = """
@@ -69,7 +59,6 @@ final class GraphScripts {
             def ends = [:]
             def uids = (rows.collect { it.out } + rows.collect { it.in }).unique()
             g.V().has('uid', within(uids)).toList().each { ends[it.value('uid')] = it }
-            // идемпотентность: прежние копии рёбер с теми же eid удаляются одним запросом
             g.E().has('eid', within(rows.collect { it.eid })).drop().iterate()
             rows.each { r ->
               def o = ends[r.out]
@@ -95,10 +84,6 @@ final class GraphScripts {
             n
             """;
 
-    /**
-     * Демонстрация расхождений (только для защиты/эксперимента): портит граф в обход синхронизации —
-     * удаляет рёбра, дублирует, меняет свойство, добавляет лишнюю вершину и ребро без eid.
-     */
     static final String SIMULATE_DRIFT = """
             def rnd = new Random()
             def booked = g.E().hasLabel('booked').limit(5000).toList()

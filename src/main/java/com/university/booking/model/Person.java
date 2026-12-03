@@ -31,7 +31,6 @@ public class Person {
 
     private PersonRole role;
 
-    /** Членство в организациях: источник рёбер member_of графовой проекции (lab4). */
     @Builder.Default
     private List<Membership> memberships = new ArrayList<>();
 }

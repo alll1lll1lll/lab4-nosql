@@ -60,10 +60,6 @@ public class EventRecorder {
         }
     }
 
-    /**
-     * Событие уходит в журнал Cassandra и, после коммита в MongoDB, — подписчикам внутри
-     * приложения (синхронизация графовой проекции помечает затронутые вершины).
-     */
     private void dispatch(Deferred item) {
         try {
             publisher.publishEvent(new DomainChangeEvent(item.draft().type(), item.draft().entityId(),

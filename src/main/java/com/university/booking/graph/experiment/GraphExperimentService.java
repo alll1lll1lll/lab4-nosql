@@ -16,19 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Эксперимент: глубокий обход разреженного графа.
- *
- * <p>Граф: n вершин exp_node; у каждой вершины i &gt; 0 одно входящее ребро exp_link от случайной
- * вершины из окна [i-window, i-1] (дерево — граф связный) и с вероятностью extra ещё одно
- * (появляются альтернативные пути). Средняя степень ≈ 2·(1+extra) — граф разреженный.
- *
- * <p>Обход: от вершины 0 по исходящим рёбрам на глубину d с отсечением повторов
- * {@code repeat(out('exp_link').dedup().barrier()).emit().times(d).count()} — barrier()
- * заставляет обрабатывать уровень целиком (BFS), dedup() — не заходить в вершину дважды.
- * Для каждой глубины замеряется задержка (несколько повторов) и по profile() — сколько вершин
- * достигнуто и сколько рёбер пройдено.
- */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -37,7 +24,6 @@ public class GraphExperimentService {
     private static final String EXP_NODE = "exp_node";
     private static final String EXP_LINK = "exp_link";
 
-    /** Порция генерации: вершины [start, end) одной транзакцией. prev — id последних window вершин. */
     static final String GENERATE_CHUNK = """
             def rnd = new Random(seed + start)
             def byId = [:]
@@ -62,18 +48,15 @@ public class GraphExperimentService {
             [[ids: window.collect { it.id() }, edges: edges]]
             """;
 
-    /** Удалить вершины одного прогона по композитному индексу expNodesByNo (без полного скана). */
     static final String DROP_RUN_CHUNK = """
             def vs = g.V().has('exp_node', 'expRun', run).has('expNo', within(nos)).toList()
             if (vs.isEmpty()) { return 0 }
-            // смежность всей порции читается одним мультизапросом (query.batch), а не по вершине
             g.V(vs).bothE().drop().iterate()
             g.V(vs).drop().iterate()
             graph.tx().commit()
             vs.size()
             """;
 
-    /** Подчистить остатки (прогоны, о которых приложение не знает): скан по метке. */
     static final String DROP_SCAN_CHUNK = """
             def n = g.V().hasLabel('exp_node').limit(chunkSize).count().next()
             g.V().hasLabel('exp_node').limit(chunkSize).drop().iterate()
@@ -139,11 +122,6 @@ public class GraphExperimentService {
         return result;
     }
 
-    /**
-     * @param reachedVertices    различных вершин достигнуто (без стартовой)
-     * @param edgesTraversed     рёбер прочитано шагом out() (по profile)
-     * @param duplicatesFiltered рёбер вели в уже посещённую вершину и отсечены dedup()
-     */
     public record DepthResult(int depth, long reachedVertices, long edgesTraversed, long duplicatesFiltered,
                               double serverMs, List<Double> latenciesMs, double medianMs, double p95Ms,
                               double minMs) {
@@ -157,7 +135,7 @@ public class GraphExperimentService {
         if (repeats < 1 || repeats > 50) {
             throw new ValidationException("repeats 1..50");
         }
-        // прогрев: первый обход подгружает классы и соединения
+
         traverse(runId, startNo, 1);
         List<DepthResult> results = new ArrayList<>();
         for (int depth : depths) {
@@ -191,12 +169,6 @@ public class GraphExperimentService {
         return result;
     }
 
-    /**
-     * Удалить граф эксперимента в фоне. Известные прогоны удаляются по индексу expNodesByNo
-     * небольшими транзакциями (по 250 вершин), при scan=true остатки — сканом по метке exp_node.
-     * Удаление намного дороже вставки: для каждой вершины читается её смежность и пишутся
-     * tombstone на обоих концах каждого ребра, поэтому задача фоновая, прогресс — в status().
-     */
     public synchronized Map<String, Object> startReset(boolean scan, String runId, Long runNodes) {
         if (runId != null && runNodes != null) {
             runs.put(runId, Map.of("run", runId, "nodes", runNodes));
@@ -271,7 +243,6 @@ public class GraphExperimentService {
                 .repeat(__.out(EXP_LINK).dedup().barrier()).emit().times(depth).count().next();
     }
 
-    /** Сумма элементов/траверсеров шагов JanusGraphVertexStep (out) внутри repeat. */
     @SuppressWarnings("unchecked")
     private static long[] vertexStepCounts(Map<String, Object> profile) {
         long[] acc = new long[2];

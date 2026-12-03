@@ -31,10 +31,8 @@ public class Organization {
 
     private boolean active;
 
-    /** Родительская организация: источник рёбер part_of (lab4). Права родителя наследуются. */
     private String parentId;
 
-    /** Права на корпуса и помещения: источник рёбер can_access (lab4). */
     @Builder.Default
     private List<AccessGrant> grants = new ArrayList<>();
 

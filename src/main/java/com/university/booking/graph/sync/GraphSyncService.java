@@ -22,24 +22,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Синхронизация графовой проекции с MongoDB.
- *
- * <p>Граф не пишется в той же транзакции, что MongoDB (распределённой транзакции между ними нет).
- * Вместо этого:
- * <ol>
- *   <li>сервисы после коммита публикуют {@link DomainChangeEvent}; здесь он превращается в
- *       «грязные» uid вершин или id заявок;</li>
- *   <li>раз в {@code app.graph.sync-interval} грязное множество сверяется частично (только
- *       затронутые вершины и их рёбра) — граф отстаёт от MongoDB на секунды
- *       (eventual consistency);</li>
- *   <li>раз в {@code app.graph.full-reconcile-interval}, после (пере)подключения и по запросу
- *       администратора выполняется полная сверка: она исправляет всё, что пропустили события
- *       (падение приложения между коммитом и записью в граф, недоступность JanusGraph,
- *       массовая загрузка в обход сервисов, ручная порча графа).</li>
- * </ol>
- * Если запись в граф не удалась, грязные ключи возвращаются в очередь и повторяются.
- */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -77,7 +59,6 @@ public class GraphSyncService {
                 dirtyVertices.add(GraphModel.uid(GraphModel.BUILDING, dash > 0 ? id.substring(0, dash) : id));
             }
             default -> {
-                // категории и события экспериментов в граф не попадают
             }
         }
     }
@@ -95,7 +76,6 @@ public class GraphSyncService {
             return;
         }
         try {
-            // после неудачной полной сверки — пауза, чтобы не перегружать JanusGraph повторами
             if (Instant.now().isAfter(retryFullAfter.get()) && fullRequested.getAndSet(false)) {
                 dirtyVertices.clear();
                 dirtyBookings.clear();
@@ -117,7 +97,6 @@ public class GraphSyncService {
         fullRequested.set(true);
     }
 
-    /** Ручная полная сверка (POST /api/graph/sync/reconcile). */
     public ReconcileReport reconcileNow(boolean dryRun, boolean scan) {
         graph.require();
         if (!lock.tryLock()) {
@@ -130,7 +109,6 @@ public class GraphSyncService {
         }
     }
 
-    /** Испортить граф в обход синхронизации, чтобы показать работу сверки. */
     @SuppressWarnings("unchecked")
     public Map<String, Object> simulateDrift(int dropEdges) {
         Map<String, Object> bindings = new java.util.HashMap<>();
@@ -150,6 +128,7 @@ public class GraphSyncService {
         s.put("lastError", lastError.get());
         s.put("lastFull", lastFull.get());
         s.put("lastIncremental", lastIncremental.get());
+
         return s;
     }
 
@@ -164,9 +143,11 @@ public class GraphSyncService {
             }
             throw e;
         }
+
         lastFull.set(report);
         lastSyncAt.set(Instant.now());
         lastError.set(null);
+
         return report;
     }
 

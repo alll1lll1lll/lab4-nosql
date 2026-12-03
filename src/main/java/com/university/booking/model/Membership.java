@@ -8,7 +8,6 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-/** Членство человека в организации (поле persons.memberships). */
 @Getter
 @Setter
 @NoArgsConstructor

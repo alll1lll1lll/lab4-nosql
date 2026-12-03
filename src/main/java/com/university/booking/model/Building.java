@@ -4,10 +4,6 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Корпус. Отдельной коллекции нет: корпус выводится из помещения. Идентификатор — префикс id
- * помещения до дефиса (K49-1216 -> K49), название — location без этажа.
- */
 public record Building(String id, String name) {
 
     private static final Pattern FLOOR = Pattern.compile(",\\s*этаж\\s*(-?\\d+)\\s*$");

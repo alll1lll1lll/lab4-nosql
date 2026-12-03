@@ -22,20 +22,6 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.apache.tinkerpop.gremlin.process.traversal.AnonymousTraversalSource.traversal;
 
-/**
- * Подключение к JanusGraph Server по протоколу Gremlin (WebSocket, GraphBinary).
- *
- * <p>Два способа обращения к графу:
- * <ul>
- *   <li>{@link #g()} — удалённый GraphTraversalSource: обходы пишутся на Gremlin в Java и
- *       отправляются на сервер как bytecode (обходы соседей, наследование прав, profile).</li>
- *   <li>{@link #script} — Groovy-скрипт на сервере: management API (схема), пакетная запись
- *       при синхронизации, OLAP через GraphComputer, генерация графа для эксперимента.</li>
- * </ul>
- * Как и Cassandra в lab3, граф — дополнительное хранилище: приложение стартует без него и
- * переподключается по расписанию. Результаты всегда проецируются в Map/строки/числа, поэтому
- * клиенту не нужны сериализаторы JanusGraph (RelationIdentifier и т. п.).
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -72,7 +58,6 @@ public class GraphConnector {
         return require().g();
     }
 
-    /** Выполнить Groovy-скрипт на сервере и вернуть все результаты. */
     public List<Result> script(String gremlin, Map<String, Object> bindings) {
         Client client = require().client();
         try {
@@ -141,9 +126,7 @@ public class GraphConnector {
     private static void closeQuietly(Connection c) {
         try {
             c.g().close();
-        } catch (Exception ignored) {
-            // соединение и так закрывается вместе с кластером
-        }
+        } catch (Exception ignored) { }
         c.client().close();
         c.cluster().close();
     }

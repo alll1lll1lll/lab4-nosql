@@ -5,7 +5,6 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.time.Duration;
 
-/** Настройки подключения к JanusGraph Server: app.graph.* */
 @ConfigurationProperties("app.graph")
 public record GraphProperties(
         @DefaultValue("localhost") String host,

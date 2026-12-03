@@ -64,8 +64,6 @@ public class OrganizationController {
         return ResponseEntity.noContent().build();
     }
 
-    // ---- lab4: структура доступа (источник графовой проекции) ----
-
     @AdminOnly
     @PutMapping("/{id}/parent")
     public ResponseEntity<Organization> setParent(

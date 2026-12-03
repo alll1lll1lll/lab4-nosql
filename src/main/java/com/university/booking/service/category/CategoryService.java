@@ -31,8 +31,10 @@ public class CategoryService {
                 .build();
 
         Category saved = categoryRepository.save(category);
+
         events.record(EventDraft.of(EventType.CATEGORY_CREATED, saved.getId(),
                 EventPayload.of("name", saved.getName(), "description", saved.getDescription())));
+
         return saved;
     }
 

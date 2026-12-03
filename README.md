@@ -258,9 +258,9 @@ g.V().has("uid", within(frontier)).toE(dir, labels)
 ```java
 g.V().has("uid", personUid)
  .out("member_of").as("member")
- .emit().repeat(__.out("part_of").simplePath()).as("holder")     // организация и все её предки
+ .emit().repeat(__.out("part_of").simplePath()).as("holder")
  .outE("can_access").as("grant").inV().as("target")
- .union(__.hasLabel("room"), __.out("contains"))                  // помещение или помещения корпуса
+ .union(__.hasLabel("room"), __.out("contains"))                 
  .project("room","name","teacherOnly","member","holder","level","target") ...
 ```
 

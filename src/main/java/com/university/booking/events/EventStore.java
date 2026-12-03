@@ -87,8 +87,10 @@ public class EventStore {
     public EventPage queryStream(EventStream stream, String key, EventQuery query) {
         long started = System.nanoTime();
         int limit = Math.clamp(query.size(), 1, MAX_PAGE_SIZE);
+
         List<Integer> candidates = buckets(stream.key(key), query.consistency()).stream()
                 .map(BucketInfo::bucket).toList();
+
         StreamCursor cursor = StreamCursor.decode(query.pageToken());
         CassandraConnector.Connection c = cassandra.require();
         PreparedStatement ps = streamStatement(c.statements(), stream, query.ascending());
@@ -124,12 +126,14 @@ public class EventStore {
                 rs = rs.fetchNextPage().toCompletableFuture().join();
             }
         }
+
         List<EventView> items = StreamCursor.page(collected, query.ascending(), limit + 1);
         boolean more = items.size() > limit;
         if (more) {
             items = new ArrayList<>(items.subList(0, limit));
         }
         String next = more ? StreamCursor.of(items.getLast()).encode() : null;
+
         return new EventPage(items, items.size(), next, candidates, effective(query.consistency()), coordinator,
                 Timings.millisSince(started));
     }
@@ -140,13 +144,17 @@ public class EventStore {
         CassandraConnector.Connection c = cassandra.require();
         PreparedStatement ps = query.ascending() ? c.statements().byEntityAsc() : c.statements().byEntityDesc();
         PageCursor cursor = PageCursor.decode(query.pageToken());
+
         BoundStatement stmt = ps.bind(entityType, entityId, query.from(), query.to())
                 .setPageSize(limit)
                 .setPagingState(cursor != null ? cursor.pagingState() : null);
+
         AsyncResultSet rs = execute(c, withConsistency(stmt, query.consistency()));
         List<EventView> items = new ArrayList<>(limit);
+
         for (Row row : rs.currentPage()) {
             items.add(toView(row, null, false));
+
         }
         String next = rs.hasMorePages() ? new PageCursor(0, rs.getExecutionInfo().getPagingState()).encode() : null;
         return new EventPage(items, items.size(), next, null, effective(query.consistency()), coordinator(rs),

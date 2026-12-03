@@ -9,7 +9,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/** Право организации на корпус или помещение (поле organizations.grants). */
 @Getter
 @Setter
 @NoArgsConstructor

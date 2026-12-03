@@ -23,23 +23,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/**
- * Сверка графовой проекции с исходным хранилищем.
- *
- * <p>Алгоритм: построить ожидаемый граф по MongoDB ({@link ProjectionBuilder}), прочитать
- * фактический из JanusGraph, сравнить по стабильным ключам (uid вершины, eid ребра) и применить
- * минимальный набор исправлений. Категории расхождений:
- * <ul>
- *   <li>missing — есть в MongoDB, нет в графе (событие потеряно, граф был недоступен);</li>
- *   <li>changed — свойства или концы ребра отличаются (пропущено обновление);</li>
- *   <li>extra — есть в графе, нет в MongoDB (пропущено удаление);</li>
- *   <li>duplicate — несколько элементов с одним ключом (повтор записи без идемпотентности);</li>
- *   <li>orphan — элемент графа без стабильного ключа (записан в обход синхронизации).</li>
- * </ul>
- * Порядок исправления: удалить лишние рёбра → удалить лишние вершины → создать/обновить вершины →
- * создать/обновить рёбра. Каждая запись идемпотентна (поиск по uid/eid), поэтому повторная сверка
- * после сбоя посередине безопасна.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -51,43 +34,41 @@ public class GraphReconciler {
     private final GraphConnector graph;
     private final ProjectionBuilder projections;
 
-    /**
-     * Полная сверка всего графа (кроме вершин эксперимента).
-     *
-     * @param scan false — вершины через индекс byKind, рёбра — исходящие из них (без полного
-     *             скана хранилища); true — скан по меткам: дольше, но находит и элементы,
-     *             записанные в граф в обход синхронизации.
-     */
     public ReconcileReport full(boolean dryRun, boolean scan) {
         Instant started = Instant.now();
         long t0 = System.nanoTime();
         Projection expected = projections.full();
+
         List<Map<String, Object>> actualV = read(GraphScripts.READ_VERTICES, bindings(
                 "labels", GraphModel.VERTEX_LABELS, "uids", null, "scan", scan));
+
         List<Map<String, Object>> actualE = read(GraphScripts.READ_EDGES, bindings(
                 "labels", GraphModel.EDGE_LABELS, "vertexLabels", GraphModel.VERTEX_LABELS,
                 "uids", null, "eids", null, "scan", scan));
+
         Plan plan = diff(expected.vertices(), actualV, expected.edges(), actualE);
         return finish(scan ? "FULL_SCAN" : "FULL", dryRun, started, t0, expected, plan);
     }
 
-    /** Частичная сверка: вершины из scope и все рёбра, касающиеся их. */
     public ReconcileReport scope(Set<String> uids, boolean dryRun) {
         Instant started = Instant.now();
         long t0 = System.nanoTime();
         Projection all = projections.forScope(uids);
         Projection expected = all.restrictTo(uids);
+
         List<Map<String, Object>> actualV = read(GraphScripts.READ_VERTICES, bindings(
                 "labels", GraphModel.VERTEX_LABELS, "uids", new ArrayList<>(uids), "scan", false));
+
         List<Map<String, Object>> actualE = read(GraphScripts.READ_EDGES, bindings(
                 "labels", GraphModel.EDGE_LABELS, "vertexLabels", GraphModel.VERTEX_LABELS,
                 "uids", new ArrayList<>(uids), "eids", null, "scan", false));
+
         Plan plan = diff(expected.vertices(), actualV, expected.edges(), actualE);
         addMissingEndpoints(plan, all, uids);
+
         return finish("SCOPE", dryRun, started, t0, expected, plan);
     }
 
-    /** Сверка рёбер booked для перечисленных заявок (создание, смена статуса, удаление). */
     public ReconcileReport bookings(Set<String> bookingIds, boolean dryRun) {
         Instant started = Instant.now();
         long t0 = System.nanoTime();
@@ -105,14 +86,13 @@ public class GraphReconciler {
                 "uids", null, "eids", eids, "scan", false));
         Plan plan = diff(Map.of(), List.of(), expectedEdges, actualE);
         addMissingEndpoints(plan, all, Set.of());
+
         Projection expected = new Projection(Map.of(), expectedEdges, all.dangling().stream()
                 .filter(d -> d.startsWith("bookings/")).toList());
+
         return finish("BOOKINGS", dryRun, started, t0, expected, plan);
     }
 
-    // ------------------------------------------------------------------ diff
-
-    /** План исправлений. */
     private static final class Plan {
         final Map<String, VertexSpec> upsertVertices = new LinkedHashMap<>();
         final Map<String, List<String>> removeKeys = new HashMap<>();
@@ -124,6 +104,7 @@ public class GraphReconciler {
         final Map<String, Integer> counts = new LinkedHashMap<>();
         final Map<String, Map<String, Integer>> byLabel = new TreeMap<>();
         final List<String> samples = new ArrayList<>();
+
         int actualVertices;
         int actualEdges;
 
@@ -147,7 +128,6 @@ public class GraphReconciler {
         plan.actualVertices = actV.size();
         plan.actualEdges = actE.size();
 
-        // ---- вершины
         Set<String> seenUids = new HashSet<>();
         for (Map<String, Object> row : actV) {
             String uid = (String) row.get("uid");
@@ -190,7 +170,6 @@ public class GraphReconciler {
             }
         }
 
-        // ---- рёбра
         Set<String> seenEids = new HashSet<>();
         for (Map<String, Object> row : actE) {
             String eid = (String) row.get("eid");
@@ -205,7 +184,6 @@ public class GraphReconciler {
                 continue;
             }
             if (!seenEids.add(eid)) {
-                // дубликаты: удаляем все копии и записываем ребро заново
                 plan.dropEdgeEids.add(eid);
                 EdgeSpec spec = expE.get(eid);
                 if (spec != null) {
@@ -252,7 +230,6 @@ public class GraphReconciler {
         return keys.toString();
     }
 
-    /** При частичной сверке конец ребра вне scope может отсутствовать в графе — досоздаём его. */
     private void addMissingEndpoints(Plan plan, Projection all, Set<String> scope) {
         Set<String> endpoints = new LinkedHashSet<>();
         for (EdgeSpec e : plan.upsertEdges.values()) {
@@ -277,8 +254,6 @@ public class GraphReconciler {
             }
         }
     }
-
-    // ------------------------------------------------------------------ apply
 
     private ReconcileReport finish(String mode, boolean dryRun, Instant started, long t0, Projection expected,
                                    Plan plan) {
@@ -307,6 +282,7 @@ public class GraphReconciler {
     private void apply(Plan plan, Map<String, Integer> applied) {
         int batch = graph.properties().writeBatchSize();
         long now = System.currentTimeMillis();
+
         if (!plan.dropEdgeEids.isEmpty() || !plan.dropEdgeIds.isEmpty()) {
             int n = 0;
             for (List<String> eids : chunks(plan.dropEdgeEids, batch)) {
@@ -317,6 +293,7 @@ public class GraphReconciler {
             }
             applied.put("droppedEdges", n);
         }
+
         if (!plan.dropVertexUids.isEmpty() || !plan.dropVertexIds.isEmpty()) {
             int n = 0;
             for (List<String> uids : chunks(plan.dropVertexUids, batch)) {
@@ -327,6 +304,7 @@ public class GraphReconciler {
             }
             applied.put("droppedVertices", n);
         }
+
         if (!plan.upsertVertices.isEmpty()) {
             int n = 0;
             for (List<VertexSpec> part : chunks(plan.upsertVertices.values(), batch)) {
@@ -338,10 +316,12 @@ public class GraphReconciler {
                     row.put("remove", plan.removeKeys.getOrDefault(v.uid(), List.of()));
                     return row;
                 }).toList();
+
                 n += count(graph.scriptOne(GraphScripts.UPSERT_VERTICES, bindings("rows", rows, "now", now)));
             }
             applied.put("upsertedVertices", n);
         }
+
         if (!plan.upsertEdges.isEmpty()) {
             int n = 0;
             for (List<EdgeSpec> part : chunks(plan.upsertEdges.values(), batch)) {
@@ -359,8 +339,6 @@ public class GraphReconciler {
             applied.put("upsertedEdges", n);
         }
     }
-
-    // ------------------------------------------------------------------ helpers
 
     @SuppressWarnings("unchecked")
     private List<Map<String, Object>> read(String script, Map<String, Object> bindings) {

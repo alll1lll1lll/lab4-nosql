@@ -30,11 +30,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Структура доступа (lab4): иерархия организаций, права организаций на корпуса и помещения,
- * членство людей в организациях. Это исходные данные (MongoDB) для графовой проекции
- * «наследование прав доступа».
- */
 @Service
 @RequiredArgsConstructor
 public class OrganizationStructureService {
@@ -80,8 +75,10 @@ public class OrganizationStructureService {
         org.getGrants().removeIf(g -> g.getTargetType() == targetType && g.getTargetId().equals(targetId));
         org.getGrants().add(new AccessGrant(targetType, targetId, lvl, actorId, LocalDateTime.now()));
         Organization saved = organizationRepository.save(org);
+
         events.record(EventDraft.of(EventType.ORGANIZATION_UPDATED, id, actorId, EventPayload.of(
                 "change", "grant_added", "targetType", targetType, "targetId", targetId, "level", lvl)));
+
         return saved;
     }
 
@@ -93,8 +90,10 @@ public class OrganizationStructureService {
             throw new ResourceNotFoundException(targetType + ":" + targetId);
         }
         Organization saved = organizationRepository.save(org);
+
         events.record(EventDraft.of(EventType.ORGANIZATION_UPDATED, id, actorId, EventPayload.of(
                 "change", "grant_removed", "targetType", targetType, "targetId", targetId)));
+
         return saved;
     }
 
@@ -106,8 +105,10 @@ public class OrganizationStructureService {
         person.getMemberships().removeIf(m -> m.getOrganizationId().equals(organizationId));
         person.getMemberships().add(new Membership(organizationId, r, LocalDate.now()));
         Person saved = personRepository.save(person);
+
         events.record(EventDraft.of(EventType.PERSON_UPDATED, personId, actorId, EventPayload.of(
                 "change", "membership_added", "organizationId", organizationId, "role", r)));
+
         return saved;
     }
 
@@ -128,7 +129,6 @@ public class OrganizationStructureService {
         return personRepository.findByMembershipsOrganizationId(organizationId);
     }
 
-    /** Нельзя удалить организацию, у которой есть дочерние: оборвётся цепочка наследования. */
     public void requireNoChildren(String id) {
         if (organizationRepository.existsByParentId(id)) {
             throw new ConflictException("У организации %s есть дочерние организации".formatted(id));
